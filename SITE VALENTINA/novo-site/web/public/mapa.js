@@ -23,19 +23,6 @@
       sources:{ satelite:{ type:"raster", tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"], tileSize:256, attribution:"Tiles &copy; Esri", maxzoom:19 } },
       layers:[{ id:"satelite", type:"raster", source:"satelite" }] },
 
-    relevo3d: { version:8,
-      sources:{
-        osm:{ type:"raster", tiles:[
-          "https://a.tile.openstreetmap.org/{z}/{x}/{y}.png",
-          "https://b.tile.openstreetmap.org/{z}/{x}/{y}.png",
-          "https://c.tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize:256, attribution:"&copy; OpenStreetMap Contributors", maxzoom:19 },
-        terrainSource:{ type:"raster-dem", url:"https://tiles.mapterhorn.com/tilejson.json" },
-        hillshadeSource:{ type:"raster-dem", url:"https://tiles.mapterhorn.com/tilejson.json" } },
-      layers:[
-        { id:"osm", type:"raster", source:"osm" },
-        { id:"hills", type:"hillshade", source:"hillshadeSource", layout:{visibility:"visible"}, paint:{"hillshade-shadow-color":"#473B24"} } ],
-      terrain:{ source:"terrainSource", exaggeration:1 },
-      sky:{} },
   };
 
   // o contorno de estados é embutido dentro do próprio objeto de style (não
@@ -87,21 +74,11 @@
       currentBasemap = next;
       map.setStyle(styleComEstados(STYLES[next], statesGeoJSON));
       document.querySelectorAll(".basemapctl .pill").forEach(b => b.classList.toggle("on", b === btn));
-      // setStyle resolve de forma assíncrona/pouco confiável nesta versão do
-      // MapLibre (sem evento utilizável pra saber "quando terminou") — um
-      // pequeno atraso evita que o pitch seja sobrescrito pelo próprio setStyle
-      setTimeout(() => {
-        const alvo = { pitch: next === "relevo3d" ? 55 : 0, duration: 400 };
-        // relevo de 30m é imperceptível na visão do Brasil inteiro — se estiver
-        // muito distante ao ativar o Relevo 3D, aproxima um pouco pra ele aparecer
-        if (next === "relevo3d" && map.getZoom() < 9) alvo.zoom = 9;
-        map.easeTo(alvo);
-      }, 300);
     });
 
     document.getElementById("zin").onclick = () => map.zoomIn();
     document.getElementById("zout").onclick = () => map.zoomOut();
-    document.getElementById("zreset").onclick = () => map.jumpTo({ center: BR_LNGLAT, zoom: BRASIL_ZOOM, pitch: currentBasemap === "relevo3d" ? 55 : 0, bearing: 0 });
+    document.getElementById("zreset").onclick = () => map.jumpTo({ center: BR_LNGLAT, zoom: BRASIL_ZOOM, pitch: 0, bearing: 0 });
 
     // dados gerados no build a partir do Sanity
     const DADOS = JSON.parse(document.getElementById("atlas-dados").textContent);

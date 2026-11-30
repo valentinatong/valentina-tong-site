@@ -128,13 +128,26 @@
     refreshFilters(); pickFirstMatch(); renderGrid(); renderFicha();
   }
 
+  // no celular, a ficha abre logo abaixo da foto (setinha ao lado do código), em vez de lá no fim da página
+  const celular = window.matchMedia("(max-width:900px)");
+  let aberta = null; // código da foto com a ficha aberta na grade (celular)
   function renderGrid(){
     grid.innerHTML="";
     ITEMS.filter(it=>matches(it)).forEach(it=>{
       const fig=document.createElement("figure"); fig.className="cell"+(current && it.code===current.code?" sel":"");
-      fig.innerHTML=`<div class="imgbox"><img src="${it.thumb}" loading="lazy" alt="${it.code}"></div><figcaption>${it.code}</figcaption>`;
-      fig.onclick=()=>{ current=it; renderGrid(); renderFicha(); };
+      const ab = aberta===it.code;
+      fig.innerHTML=`<div class="imgbox"><img src="${it.thumb}" loading="lazy" alt="${it.code}"></div>`+
+        `<figcaption><span>${it.code}</span><button class="abre${ab?" on":""}" aria-expanded="${ab}" aria-label="${lang==="en"?"Show details":"Ver ficha"}">▾</button></figcaption>`;
+      fig.onclick=()=>{
+        if(celular.matches){ aberta = ab ? null : it.code; current=it; renderGrid(); renderFicha(); return; }
+        current=it; renderGrid(); renderFicha();
+      };
       grid.appendChild(fig);
+      if(ab){
+        const box=document.createElement("div"); box.className="fichaInline";
+        box.innerHTML=corpoFicha(it);
+        grid.appendChild(box);
+      }
     });
     if(!grid.children.length) grid.innerHTML=`<p style="color:var(--stone-dim);font-family:var(--mono-font);font-size:12px;padding:10px">${lang==="en"?"No images match these filters yet.":"Nenhuma imagem com esse critério ainda."}</p>`;
   }
@@ -144,8 +157,29 @@
     }
     return `${DADOS.base}${DADOS.atlas}/mapa/`;
   }
+  // campos + localização + pedido de acesso (usado na ficha lateral e na ficha aberta na grade, no celular)
+  function corpoFicha(it){
+    const rows = CAMPOS.map(({campo, rotulo})=>{
+      const val = (it.valores || {})[campo];
+      const empty = Array.isArray(val) ? !val.length : (val==null || val==="");
+      if(empty) return `<dt>${rotulo}</dt><dd class="dim">-</dd>`;
+      const vals = Array.isArray(val) ? val : [val];
+      const tags = vals.map(v=>{ const av=active[normField(campo)]; const on=av!=null && String(av)===String(v);
+        return `<a class="tag${on?" on":""}" data-field="${campo}" data-value="${String(v).replace(/"/g,"&quot;")}">${v}</a>`; }).join(", ");
+      return `<dt>${rotulo}</dt><dd>${tags}</dd>`;
+    }).join("");
+    const subject = encodeURIComponent(`Pedido de acesso à imagem ${it.code}`);
+    const bodym = encodeURIComponent(`Olá Valentina,\n\nGostaria de solicitar acesso à imagem ${it.code}${it.projeto ? ` (${it.projeto})` : ""} do Arquivo Viagem Geológica.\n\n`);
+    return `<dl>${rows}</dl>`+
+      `<div class="divider"></div>`+
+      `<dl><dt>${lang==="en"?"Location":"Localização"}</dt><dd><a class="maplink" href="${mapHref(it)}">${lang==="en"?"View on map →":"Ver no mapa →"}</a></dd></dl>`+
+      `<div class="divider"></div>`+
+      `<a class="req" href="mailto:tongvalentina@gmail.com?subject=${subject}&body=${bodym}">${lang==="en"?"REQUEST ACCESS TO THE IMAGE":"SOLICITAR ACESSO À IMAGEM"}</a>`+
+      `<div class="req-note">${lang==="en"?"High-resolution images available on request by e-mail.":"Imagens em alta resolução mediante pedido por e-mail."}</div>`;
+  }
   function renderFicha(){
-    if(!current){ fichaEl.innerHTML = `<div class="statement">${window.__arquivo.statementHTML}</div>`; return; }
+    // no celular a ficha da foto abre na própria grade; a coluna do fim mostra sempre o "Sobre o arquivo"
+    if(!current || celular.matches){ fichaEl.innerHTML = `<div class="statement">${window.__arquivo.statementHTML}</div>`; return; }
     const rows = CAMPOS.map(({campo, rotulo})=>{
       const val = (current.valores || {})[campo];
       const empty = Array.isArray(val) ? !val.length : (val==null || val==="");
@@ -179,8 +213,10 @@
     hi.src = current.web;
   }
   fichaEl.addEventListener("click", e=>{ const t=e.target.closest(".tag"); if(t){ e.preventDefault(); setFilter(t.dataset.field, t.dataset.value, {toggle:true}); } });
+  grid.addEventListener("click", e=>{ const t=e.target.closest(".fichaInline .tag"); if(t){ e.preventDefault(); aberta=null; setFilter(t.dataset.field, t.dataset.value, {toggle:true}); } });
   document.getElementById("aboutBtn").addEventListener("click", e=>{ e.preventDefault(); current=null; renderGrid(); renderFicha(); });
   window.__arquivo.renderFicha = renderFicha;
+  celular.addEventListener("change", ()=>{ aberta=null; renderGrid(); renderFicha(); });
   refreshFilters();
   if (qMunicipio) pickFirstMatch(); // chegou por deep link já filtrado — mostra a primeira foto em vez do statement
   renderGrid(); renderFicha();

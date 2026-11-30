@@ -90,4 +90,20 @@
   .statement h3{ font-family:var(--mono-font); font-weight:400; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--stone); margin:0 0 18px; }
   .statement p{ font-family:var(--body-font); font-size:16px; line-height:1.65; color:var(--paper); margin:0 0 1.3em; }
 
-  @media (max-width:900px){ .wrap{ grid-template-columns:1fr; } .ficha{ position:static; height:auto; border-left:none; border-top:1px solid var(--line); } }
+  /* setinha da ficha na grade: só no celular */
+  figure.cell figcaption{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  figure.cell .abre{ display:none; background:none; border:none; padding:2px 4px; margin:0; cursor:pointer;
+    font-family:var(--mono-font); font-size:16px; line-height:1; color:var(--stone); transition:transform .2s ease; }
+  figure.cell .abre.on{ transform:rotate(180deg); color:var(--oxide); }
+  .fichaInline{ grid-column:1/-1; margin-top:-12px; padding:16px 0 4px; border-top:1px solid var(--line); }
+  .fichaInline dl{ margin:0; display:grid; grid-template-columns:118px 1fr; row-gap:11px; column-gap:10px; }
+  .fichaInline dt{ font-family:var(--mono-font); font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--stone); align-self:center; }
+  .fichaInline dd{ margin:0; font-family:var(--body-font); font-size:16px; color:var(--paper); }
+  .fichaInline dd.dim{ color:var(--stone-dim); font-style:italic; }
+  .fichaInline .tag{ color:var(--paper); border-bottom:1px solid transparent; cursor:pointer; }
+  .fichaInline .tag.on{ color:var(--oxide); border-bottom-color:var(--oxide); }
+  .fichaInline .maplink{ font-family:var(--mono-font); font-size:12.5px; letter-spacing:.06em; color:var(--stone); }
+  .fichaInline .divider{ height:1px; background:var(--line); margin:18px 0; }
+
+  @media (max-width:900px){ .wrap{ grid-template-columns:1fr; } .ficha{ position:static; height:auto; border-left:none; border-top:1px solid var(--line); }
+    figure.cell .abre{ display:block; } }

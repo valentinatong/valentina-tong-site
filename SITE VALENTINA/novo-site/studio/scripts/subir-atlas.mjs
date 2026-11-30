@@ -21,7 +21,7 @@ for (const d of fotos) {
   tx = tx.createIfNotExists({
     _id: `fotograma-${slug(d.codigo)}`, _type: 'fotograma', orderRank: `0|${(base + 1000 * ++i).toString(36)}:`,
     codigo: d.codigo, foto: {_type: 'image', asset: {_type: 'reference', _ref: a._id}},
-    projeto: {_type: 'reference', _ref: PROJETO}, ...(d.ano && {ano: String(d.ano)}), publicado: true,
+    ...(PROJETO && {projeto: {_type: 'reference', _ref: PROJETO}}), ...(d.ano && {ano: String(d.ano)}), publicado: true,
     ...(LUGAR && {lugar: {_type: 'reference', _ref: LUGAR}}),
     ...(LAT && {coordenadas: {_type: 'geopoint', lat: +LAT, lng: +LNG}}),
   })

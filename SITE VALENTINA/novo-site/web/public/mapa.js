@@ -165,10 +165,10 @@
           map.fitBounds(bbox, { padding: 40, maxZoom: 10 });
         }
         const fotos = fotosPorProjeto.get(activeProjeto) || [];
-        const thumbs = fotos.map(f => `<img src="${f.thumb}" alt="${f.code}" title="${f.municipio}, ${f.estado} — ${f.code}" data-chave="${f.lat == null ? "" : chavePonto(f)}">`).join("");
+        const thumbs = fotos.map(f => `<img src="${f.thumb}" alt="${f.code}" title="${f.municipio}, ${f.estado} — ${f.code}" data-code="${f.code}" data-chave="${f.lat == null ? "" : chavePonto(f)}">`).join("");
         results.innerHTML = `<p class="loc">${activeProjeto}</p>` +
           `<div class="sub">${fotos.length} ${fotos.length > 1 ? "registros" : "registro"}</div>` +
-          `<div class="grid">${thumbs}</div>`;
+          `<div class="grid">${thumbs}</div><div class="mficha" id="mficha"></div>`;
       } else {
         map.jumpTo({ center: BR_LNGLAT, zoom: BRASIL_ZOOM });
         results.innerHTML = `<p class="hint">Selecione um ponto no mapa. Use a roda do mouse para dar zoom e arraste para navegar.</p>`;
@@ -192,11 +192,11 @@
     function selectLocal(k, center){
       const l = LOCAIS.get(k);
       if (!l) return;
-      const thumbs = l.fotos.map(f => `<img src="${f.thumb}" alt="${f.code}" title="${f.code}" data-chave="${k}">`).join("");
+      const thumbs = l.fotos.map(f => `<img src="${f.thumb}" alt="${f.code}" title="${f.code}" data-code="${f.code}" data-chave="${k}">`).join("");
       const href = `${DADOS.base}/?municipio=${encodeURIComponent(l.municipio)}`;
       results.innerHTML = `<p class="loc">${l.municipio}, ${l.estado}</p>` +
         `<div class="sub">${l.fotos.length} ${l.fotos.length > 1 ? "registros" : "registro"}</div>` +
-        `<div class="grid">${thumbs}</div>` +
+        `<div class="grid">${thumbs}</div><div class="mficha" id="mficha"></div>` +
         `<div class="links"><a href="${href}">${DADOS.lang==="en"?"View in the Atlas →":"Ver no Atlas →"}</a></div>`;
       if (center) map.jumpTo({ center: [l.lon, l.lat], zoom: 13 });
     }
@@ -204,8 +204,35 @@
       const img = e.target.closest(".grid img");
       if (!img || !img.dataset.chave) return;
       const l = LOCAIS.get(img.dataset.chave);
-      if (l) map.jumpTo({ center: [l.lon, l.lat], zoom: 13 }); // só aponta o pino, sem trocar o painel
+      if (l) map.jumpTo({ center: [l.lon, l.lat], zoom: 13 }); // aponta o pino, sem trocar o painel
+      results.querySelectorAll(".grid img").forEach(i => i.classList.toggle("sel", i === img));
+      mostrarFicha(ITEMS.find(f => f.code === img.dataset.code));
     });
+
+    // foto grande + ficha (os mesmos campos da ficha do Atlas), abaixo da grade de miniaturas
+    const CAMPOS = DADOS.campos || [];
+    const en = DADOS.lang === "en";
+    const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+    function mostrarFicha(f){
+      const box = document.getElementById("mficha");
+      if (!box || !f) return;
+      const rows = CAMPOS.map(({campo, rotulo}) => {
+        const v = (f.valores || {})[campo];
+        const vazio = Array.isArray(v) ? !v.length : (v == null || v === "");
+        return `<dt>${esc(rotulo)}</dt><dd${vazio ? ' class="dim"' : ""}>${vazio ? "-" : esc(Array.isArray(v) ? v.join(", ") : v)}</dd>`;
+      }).join("");
+      const subject = encodeURIComponent(`Pedido de acesso à imagem ${f.code}`);
+      const body = encodeURIComponent(`Olá Valentina,\n\nGostaria de solicitar acesso à imagem ${f.code}${f.projeto ? ` (${f.projeto})` : ""} do Arquivo Viagem Geológica.\n\n`);
+      box.innerHTML = `<img class="mprev" src="${f.thumb}" alt="${esc(f.code)}">` +
+        `<div class="mcode">${esc(f.code)}</div><dl>${rows}</dl>` +
+        `<a class="mreq" href="mailto:tongvalentina@gmail.com?subject=${subject}&body=${body}">${en ? "REQUEST ACCESS TO THE IMAGE" : "SOLICITAR ACESSO À IMAGEM"}</a>` +
+        `<div class="mreq-note">${en ? "High-resolution images available on request by e-mail." : "Imagens em alta resolução mediante pedido por e-mail."}</div>`;
+      // miniatura na hora; troca pela versão grande quando carregar
+      const prev = box.querySelector(".mprev"), hi = new Image();
+      hi.onload = () => { if (prev.alt === f.code) prev.src = f.web; };
+      hi.src = f.web;
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 
     const qs = new URL(location.href).searchParams;
     const qMunicipio = qs.get("municipio"), qEstado = qs.get("estado");

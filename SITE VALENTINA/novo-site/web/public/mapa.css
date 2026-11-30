@@ -37,6 +37,20 @@
   .results .sub{ font-family:var(--mono-font); font-size:10px; letter-spacing:.14em; color:var(--stone); text-transform:uppercase; margin-bottom:14px; }
   .grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
   .grid img{ width:100%; aspect-ratio:1/1; object-fit:cover; display:block; background:#ddd; cursor:pointer; }
+  .grid img.sel{ outline:2px solid var(--oxide); outline-offset:-2px; }
+  /* foto grande + ficha, abaixo da grade de miniaturas */
+  .mficha:empty{ display:none; }
+  .mficha{ margin-top:18px; padding-top:18px; border-top:1px solid var(--line); scroll-margin-top:12px; }
+  .mficha .mprev{ width:100%; height:auto; display:block; background:#ddd; }
+  .mficha .mcode{ font-family:var(--mono-font); font-size:14px; letter-spacing:.06em; color:var(--oxide); margin:14px 0 12px; }
+  .mficha dl{ margin:0; display:grid; grid-template-columns:110px 1fr; row-gap:9px; column-gap:10px; }
+  .mficha dt{ font-family:var(--mono-font); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--stone); align-self:center; }
+  .mficha dd{ margin:0; font-family:var(--body-font); font-size:14.5px; color:var(--ink); }
+  .mficha dd.dim{ color:var(--stone-dim); }
+  .mficha .mreq{ display:block; text-align:center; margin-top:18px; font-family:var(--mono-font); font-size:11px; letter-spacing:.14em;
+    background:var(--oxide); color:#fff; padding:12px; }
+  .mficha .mreq:hover{ filter:brightness(1.08); }
+  .mficha .mreq-note{ font-family:var(--body-font); font-style:italic; font-size:12.5px; color:var(--stone); text-align:center; margin-top:8px; line-height:1.5; }
   .results .links{ display:flex; flex-direction:column; gap:7px; margin-top:14px; }
   .results .links a{ font-family:var(--mono-font); font-size:11px; letter-spacing:.08em; color:var(--stone); }
   .results .links a:hover{ color:var(--oxide); }

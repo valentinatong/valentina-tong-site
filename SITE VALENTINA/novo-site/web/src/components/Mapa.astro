@@ -6,12 +6,12 @@ import {atlasDados, simples, type Lang} from '../lib/sanity'
 interface Props { lang: Lang; outraLingua: string }
 const {lang, outraLingua} = Astro.props
 const pre = lang === 'en' ? '/en' : ''
-const {config, fotos} = await atlasDados(lang)
+const {config, campos, fotos} = await atlasDados(lang)
 const descPadrao = lang === 'en'
   ? 'The map gathers the places covered by the Geological Journey research. Each point marks a municipality with photographs in the Atlas. Select a point to explore the related images.'
   : 'O mapa reúne os lugares percorridos pela pesquisa Viagem Geológica. Cada ponto indica um município com fotografias no Atlas. Selecione um ponto para explorar as imagens relacionadas.'
 const desc = simples(config.aberturaMapa, lang) || descPadrao
-const dados = JSON.stringify({fotos, base: pre + ATLAS, lang}).replace(/</g, '\\u003c')
+const dados = JSON.stringify({campos, fotos, base: pre + ATLAS, lang}).replace(/</g, '\\u003c')
 ---
 <header class="top">
   <a class="brand" href={`${pre}${ATLAS}/`} aria-label="Atlas">

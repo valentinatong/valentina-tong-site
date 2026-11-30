@@ -6,24 +6,29 @@
 .env.*
 
 # pastas-fonte pesadas (não fazem parte do site publicado)
-/Arquivo/
-/Curadoria/
-/Projetos/
-/Layouts de referencia/
-/Manuais de aplicação/
+/SITE VALENTINA/Arquivo/
+/SITE VALENTINA/Curadoria/
+/SITE VALENTINA/Projetos/
+/SITE VALENTINA/Layouts de referencia/
+/SITE VALENTINA/Manuais de aplicação/
 
 # arquivos de trabalho / backup
-/index_pilares_backup.html
-/home_grid_zoom_v7.jsx
-/layout.pdf
+/SITE VALENTINA/index_pilares_backup.html
+/SITE VALENTINA/home_grid_zoom_v7.jsx
+/SITE VALENTINA/layout.pdf
 
 # exportações do Airtable para a migração (não versionar)
 AIRTABLE CSV/
 
 # novo site (Sanity + Astro)
 node_modules/
-novo-site/**/dist/
-novo-site/**/.sanity/
+/SITE VALENTINA/novo-site/**/dist/
+/SITE VALENTINA/novo-site/**/.sanity/
 
 # cópias de segurança do Sanity (textos + fotos), ficam só no computador
-/backups/sanity/
+/SITE VALENTINA/backups/sanity/
+
+# pastas de outros trabalhos (editais, site do estúdio tubù) — não fazem parte deste site
+/EDITAL CAPELA DO MORUMBI/
+/EDITAL MARC FERREZ 2026/
+/2026_Site Estudio Tubu/

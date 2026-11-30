@@ -22,8 +22,10 @@ const dados = JSON.stringify({campos, fotos, base: pre, atlas: ATLAS}).replace(/
 </header>
 
 <div class="filters" id="filters">
+  <div class="fbtns">
   <a class="mapbtn" href={`${pre}${ATLAS}/mapa/`} id="mapLink">◍ {lang === 'en' ? 'MAP' : 'MAPA'}</a>
   <a class="mapbtn" href="#" id="aboutBtn">{lang === 'en' ? 'ABOUT' : 'SOBRE'}</a>
+  </div>
 </div>
 
 <main class="wrap">

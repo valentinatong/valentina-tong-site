@@ -32,24 +32,27 @@
   /* filter row */
   .filters{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 26px; border-bottom:1px solid var(--line); }
   .filters .lab{ font-family:var(--mono-font); font-size:12px; letter-spacing:.2em; color:var(--stone-dim); margin-right:6px; }
-  .pill{ font-family:var(--mono-font); font-size:13px; letter-spacing:.06em; color:var(--stone);
-    border:1px solid var(--line); border-radius:999px; padding:8px 18px; cursor:pointer; background:transparent; }
+  .pill{ font-family:var(--mono-font); font-size:12px; letter-spacing:.06em; color:var(--stone);
+    border:1px solid var(--line); border-radius:999px; padding:7px 14px; cursor:pointer; background:transparent; }
   .pill:hover{ color:var(--paper); border-color:var(--stone-dim); }
   .pill.on{ color:var(--tag-fg, var(--bg)); background:var(--tag-bg); border-color:var(--tag-bg); }
   .pill.facet{ color:var(--oxide); border-color:var(--oxide); background:transparent; }
-  .filtsel{ font-family:var(--mono-font); font-size:13px; letter-spacing:.06em; color:var(--stone);
-    border:1px solid var(--line); border-radius:999px; padding:8px 30px 8px 18px; cursor:pointer;
+  .filtsel{ font-family:var(--mono-font); font-size:12px; letter-spacing:.06em; color:var(--stone);
+    border:1px solid var(--line); border-radius:999px; padding:7px 26px 7px 14px; cursor:pointer;
     background-color:transparent; -webkit-appearance:none; appearance:none;
     background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath fill='%23d6d2c8' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
-    background-repeat:no-repeat; background-position:right 12px center; background-size:10px 7px; max-width:210px; }
+    background-repeat:no-repeat; background-position:right 12px center; background-size:9px 6px; max-width:180px; }
   .filtsel:hover{ color:var(--paper); border-color:var(--stone-dim); }
   .filtsel:focus{ outline:none; border-color:var(--oxide); }
   .filtsel.on{ color:var(--tag-fg, var(--bg)); background-color:var(--tag-bg); border-color:var(--tag-bg); }
   .filtsel option{ background:var(--panel); color:var(--paper); }
-  .filters .mapbtn{ font-family:var(--mono-font); font-size:13px; letter-spacing:.12em; color:var(--stone);
-    border:1px solid var(--line); border-radius:999px; padding:8px 18px; }
+  .filters .mapbtn{ font-family:var(--mono-font); font-size:12px; letter-spacing:.12em; color:var(--stone);
+    border:1px solid var(--line); border-radius:999px; padding:7px 14px; }
   .filters .mapbtn:hover{ color:var(--oxide); border-color:var(--oxide); }
-  .filters #mapLink{ margin-left:auto; }
+  .filters .fbtns{ display:flex; gap:10px; margin-left:auto; }
+  /* filtros não passam da linha onde começa a ficha (360px à direita); Mapa e Sobre ficam na ponta direita */
+  @media (min-width:901px){ .filters{ position:relative; padding-right:calc(360px + 26px); }
+    .filters .fbtns{ position:absolute; right:26px; top:16px; } }
 
   /* body split: grid + ficha */
   .wrap{ display:grid; grid-template-columns: 1fr 360px; }

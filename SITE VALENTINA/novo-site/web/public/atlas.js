@@ -74,7 +74,7 @@
     }))].sort((a,b)=> String(a).localeCompare(String(b), undefined, {numeric:true, sensitivity:"base"}));
   }
 
-  const mapBtn = filtersEl.querySelector(".mapbtn");
+  const mapBtn = filtersEl.querySelector(".fbtns");
   const selects = {};
   CATEGORIES.forEach(cat=>{
     const sel = document.createElement("select"); sel.className="filtsel"; sel.dataset.field=cat.field;

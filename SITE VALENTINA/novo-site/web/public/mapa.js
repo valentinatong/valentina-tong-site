@@ -1,3 +1,8 @@
+// Satélite: ArcGIS Location Platform (conta gratuita da Valentina, sem pague-pelo-uso = sem cobrança).
+// Chave pública, restrita aos endereços do site (Esri → item "Site valentinatong - mapa satelite" → Settings → Referrers).
+// VENCE EM 30/11/2027: gerar outra chave na Esri antes disso e trocar aqui.
+const ESRI_CHAVE = "AAPTaeujZnmiZEbJvPq81cMCvXQ..Gq5mmW6HBm0KlOQT-uvhBWponaLKlrd9HqTtltJ6GHXRIlfLuKscsP8mRHlMRZ96uS7BD6uhwnPufKabHGdg2MoJVvHvQoOZugF9brnKJ1T3U7u6YhVQk6F3K3Cp1KAOjwwN2t7c-N19_Uu1CU_XJ1qfmXL9SDwfmgBghcyAYfhL7GqnID9yth52umi6bi6ef96fLQUEhYHtucDG5HSEKkUthmpESel2B5T94uLLGpRg6mKCsUuBdVDaAT1_WK0rCtEK";
+
 // Mapa do Atlas (MapLibre). Dados embutidos na página (#atlas-dados).
   const BRASIL_CENTRO = [-16, -46]; // [lat, lon]
   const BR_LNGLAT = [BRASIL_CENTRO[1], BRASIL_CENTRO[0]]; // MapLibre usa [lon, lat]
@@ -20,7 +25,7 @@
       layers:[{ id:"topo", type:"raster", source:"topo" }] },
 
     satelite: { version:8,
-      sources:{ satelite:{ type:"raster", tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"], tileSize:256, attribution:"Tiles &copy; Esri", maxzoom:19 } },
+      sources:{ satelite:{ type:"raster", tiles:["https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token="+ESRI_CHAVE], tileSize:256, attribution:"Powered by <a href=\"https://www.esri.com\" target=\"_blank\" rel=\"noopener\">Esri</a> | Source: Esri, Vantor, GeoEye, Earthstar Geographics, CNES/Airbus DS, USDA, USGS, AeroGRID, IGN, and the GIS User Community", maxzoom:19 } },
       layers:[{ id:"satelite", type:"raster", source:"satelite" }] },
 
   };

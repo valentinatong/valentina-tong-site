@@ -64,7 +64,7 @@
       // cooperativeGestures NÃO é habilitado — scroll/pinch de 2 dedos controla
       // o mapa direto, sem exigir Cmd/Ctrl (comportamento pedido explicitamente).
     });
-    map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-left");
+    map.addControl(new maplibregl.AttributionControl({ compact: false }), "bottom-left");
     map.touchZoomRotate.disableRotation(); // evita o mapa girar sem querer no toque
 
     let currentBasemap = "topo";

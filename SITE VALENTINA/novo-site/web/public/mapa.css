@@ -83,3 +83,11 @@ body.mapa .maplibregl-ctrl-bottom-left .maplibregl-ctrl-attrib{ max-width:calc(1
 @media (max-width:600px){
   body.mapa .maplibregl-ctrl-attrib{ font-size:10px; line-height:1.35; }
 }
+
+/* Computador: o mapa ocupa exatamente o que sobra abaixo do cabeçalho (qualquer que seja a altura dele),
+   para o crédito no rodapé do mapa nunca ficar abaixo da tela */
+@media (min-width:841px){
+  body.mapa{ display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; }
+  body.mapa > .top{ flex:0 0 auto; }
+  body.mapa > .wrap{ flex:1 1 auto; height:auto; min-height:0; }
+}

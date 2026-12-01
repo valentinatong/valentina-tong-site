@@ -8,15 +8,15 @@ const {lang, outraLingua} = Astro.props
 const pre = lang === 'en' ? '/en' : ''
 const {config, campos, fotos} = await atlasDados(lang)
 const descPadrao = lang === 'en'
-  ? 'The map gathers the places covered by the Geological Journey research. Each point marks a municipality with photographs in the Atlas. Select a point to explore the related images.'
-  : 'O mapa reúne os lugares percorridos pela pesquisa Viagem Geológica. Cada ponto indica um município com fotografias no Atlas. Selecione um ponto para explorar as imagens relacionadas.'
+  ? 'The map gathers the places covered by the Geological Journey research. Each point marks a municipality with photographs in the Archive. Select a point to explore the related images.'
+  : 'O mapa reúne os lugares percorridos pela pesquisa Viagem Geológica. Cada ponto indica um município com fotografias no Arquivo. Selecione um ponto para explorar as imagens relacionadas.'
 const desc = simples(config.aberturaMapa, lang) || descPadrao
 const dados = JSON.stringify({campos, fotos, base: pre + ATLAS, lang}).replace(/</g, '\\u003c')
 ---
 <header class="top">
-  <a class="brand" href={`${pre}${ATLAS}/`} aria-label="Atlas">
+  <a class="brand" href={`${pre}${ATLAS}/`} aria-label={lang === 'en' ? 'Archive' : 'Arquivo'}>
     <div class="seal">VIAGEM<br>GEOLÓGICA<br>VALENTINA<br>TONG</div>
-    <div><div class="kick">{lang === 'en' ? 'Photographic Atlas' : 'Atlas Fotográfico'}</div><div class="h">{lang === 'en' ? 'Map' : 'Mapa'}</div></div>
+    <div><div class="kick">{lang === 'en' ? 'Archive' : 'Arquivo'}</div><div class="h">{lang === 'en' ? 'Map' : 'Mapa'}</div></div>
   </a>
   <nav class="main">
     <a href={`${pre}/`} onclick="try{sessionStorage.setItem('vt-fecha','1')}catch(e){}">← {lang === 'en' ? 'PROJECTS' : 'PROJETOS'}</a>

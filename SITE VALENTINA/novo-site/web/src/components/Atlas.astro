@@ -13,7 +13,7 @@ const dados = JSON.stringify({campos, fotos, ordemProjetos, base: pre, atlas: AT
 <header class="topbar">
   <a class="brand" href={`${pre}/projetos/`} aria-label={lang === 'en' ? 'Home' : 'Início'}>
     <div class="seal">VIAGEM<br>GEOLÓGICA<br>VALENTINA<br>TONG</div>
-    <div><div class="kick">{lang === 'en' ? 'Geological Journey' : 'Viagem Geológica'}</div><div class="h">{lang === 'en' ? 'Photographic Atlas' : 'Atlas Fotográfico'}</div></div>
+    <div><div class="kick">{lang === 'en' ? 'Geological Journey' : 'Viagem Geológica'}</div><div class="h">{lang === 'en' ? 'Archive' : 'Arquivo'}</div></div>
   </a>
   <nav class="main">
     <a href={`${pre}/`} onclick="try{sessionStorage.setItem('vt-fecha','1')}catch(e){}">← {lang === 'en' ? 'PROJECTS' : 'PROJETOS'}</a>

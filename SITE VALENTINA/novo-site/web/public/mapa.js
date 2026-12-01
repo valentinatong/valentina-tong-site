@@ -174,7 +174,7 @@
       results.innerHTML = `<p class="loc">${l.municipio}, ${l.estado}</p>` +
         `<div class="sub">${l.fotos.length} ${l.fotos.length > 1 ? "registros" : "registro"}</div>` +
         `<div class="grid">${thumbs}</div><div class="mficha" id="mficha"></div>` +
-        `<div class="links"><a href="${href}">${DADOS.lang==="en"?"View in the Atlas →":"Ver no Atlas →"}</a></div>`;
+        `<div class="links"><a href="${href}">${DADOS.lang==="en"?"View in the Archive →":"Ver no Arquivo →"}</a></div>`;
       if (center) map.jumpTo({ center: [l.lon, l.lat], zoom: 13 });
     }
     results.addEventListener("click", e => {

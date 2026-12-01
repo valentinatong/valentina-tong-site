@@ -22,7 +22,7 @@ export const GRUPOS_TAG = [
 // Mudar o nome aqui muda em todas as fotos que usam a etiqueta.
 export const tagAtlas = defineType({
   name: 'tagAtlas',
-  title: 'Etiquetas do Atlas',
+  title: 'Etiquetas do Arquivo',
   type: 'document',
   icon: TagIcon,
   fields: [
@@ -84,13 +84,13 @@ export const fotograma = defineType({
 // Configuração da página do Atlas e do Mapa (antes: tabelas Configurações e Configuração de Campos).
 export const configAtlas = defineType({
   name: 'configAtlas',
-  title: 'Configurações do Atlas',
+  title: 'Configurações do Arquivo',
   type: 'document',
   icon: CogIcon,
   fields: [
     defineField({name: 'corFundo', title: 'Cor de fundo', type: 'string', validation: hex}),
     defineField({name: 'corTag', title: 'Cor da tag (filtro)', type: 'string', validation: hex}),
-    defineField({name: 'abertura', title: 'Texto de abertura do Atlas', type: 'textoRico'}),
+    defineField({name: 'abertura', title: 'Texto de abertura do Arquivo', type: 'textoRico'}),
     defineField({name: 'aberturaMapa', title: 'Texto de abertura do Mapa', type: 'textoRico'}),
     defineField({name: 'rotuloFiltro', title: 'Rótulo do filtro', type: 'textoCurto'}),
     defineField({name: 'rotuloTodos', title: 'Rótulo "Todos"', type: 'textoCurto'}),
@@ -108,5 +108,5 @@ export const configAtlas = defineType({
       })],
     }),
   ],
-  preview: {prepare: () => ({title: 'Configurações do Atlas'})},
+  preview: {prepare: () => ({title: 'Configurações do Arquivo'})},
 })

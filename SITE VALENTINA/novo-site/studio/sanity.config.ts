@@ -24,8 +24,8 @@ export default defineConfig({
             // listas ordenáveis: arrastar muda a ordem no site
             orderableDocumentListDeskItem({type: 'projeto', title: 'Projetos', S, context}),
             unico('Configurações dos Projetos', 'configProjetos', 'configProjetos'),
-            S.listItem().title('Atlas Fotográfico').id('pasta-atlas').child(
-              S.list().title('Atlas Fotográfico').items([
+            S.listItem().title('Arquivo').id('pasta-atlas').child(
+              S.list().title('Arquivo').items([
                 orderableDocumentListDeskItem({type: 'fotograma', title: 'Fotogramas', S, context}),
                 S.listItem().title('Municípios').id('lugares').child(S.documentTypeList('lugar').title('Municípios').defaultOrdering([{field: 'municipio', direction: 'asc'}])),
                 S.divider(),
@@ -36,7 +36,7 @@ export default defineConfig({
                     .initialValueTemplates([S.initialValueTemplateItem(`tag-${g.value}`)]),
                 )),
                 S.divider(),
-                unico('Configurações do Atlas', 'configAtlas', 'configAtlas'),
+                unico('Configurações do Arquivo', 'configAtlas', 'configAtlas'),
               ]),
             ),
             S.listItem().title('Curadoria').id('pasta-curadoria').child(

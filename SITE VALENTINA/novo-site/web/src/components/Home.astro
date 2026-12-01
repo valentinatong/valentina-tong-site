@@ -22,8 +22,8 @@ const lista = await Promise.all((await projetos()).map(async (p: any) => {
   return {nome: p.nome, ano: p.ano, slug: p.slug, foto, bg, ink: tintaPara(bg) === 'claro' ? '#f4f1ea' : '#201D19'}
 }))
 const t = lang === 'en'
-  ? {cur: 'CURATORSHIP', bio: 'BIO', outra: 'PT', outraHref: '/', atlas: 'PHOTOGRAPHIC ATLAS'}
-  : {cur: 'CURADORIA', bio: 'BIO', outra: 'EN', outraHref: '/en/', atlas: 'ATLAS FOTOGRÁFICO'}
+  ? {cur: 'CURATORSHIP', bio: 'BIO', outra: 'PT', outraHref: '/', atlas: 'ARCHIVE'}
+  : {cur: 'CURADORIA', bio: 'BIO', outra: 'EN', outraHref: '/en/', atlas: 'ARQUIVO'}
 ---
 <nav class="linha" aria-label="Menu">
   <h1 class="nome-site">Valentina Tong</h1>

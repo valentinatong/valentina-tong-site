@@ -7,7 +7,7 @@ import {coresAtlas} from '../../lib/atlasCores'
 const config = await client.fetch(`*[_id=="configAtlas"][0]{corFundo, corTag}`)
 const cores = {...coresAtlas(config), '--ink': '#EDEAE2'}
 ---
-<Base titulo="Atlas Fotográfico" cabecalho="ATLAS FOTOGRÁFICO" ativo="atlas" lang="pt" outraLingua="/en/atlas-em-construcao/" cores={cores}>
+<Base titulo="Arquivo" cabecalho="ARQUIVO" ativo="atlas" lang="pt" outraLingua="/en/atlas-em-construcao/" cores={cores}>
   <meta slot="head" name="robots" content="noindex, nofollow" />
   <AtlasEmBreve lang="pt" />
 </Base>

@@ -16,5 +16,5 @@ export const ATLAS = '/atlas'
 
 // botão do Atlas Fotográfico, separado do menu
 export function atlasLink(lang: 'pt' | 'en') {
-  return {nome: lang === 'en' ? 'PHOTOGRAPHIC ATLAS' : 'ATLAS FOTOGRÁFICO', href: `${lang === 'en' ? '/en' : ''}/atlas/`}
+  return {nome: lang === 'en' ? 'ARCHIVE' : 'ARQUIVO', href: `${lang === 'en' ? '/en' : ''}/atlas/`}
 }

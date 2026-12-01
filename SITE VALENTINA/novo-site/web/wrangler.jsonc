@@ -1,0 +1,11 @@
+// Cloudflare Workers (plano gratuito): só arquivos estáticos, sem código no servidor.
+// O Workers Builds roda `npm run build` (Astro gera ./dist) e depois `npx wrangler deploy`,
+// que envia a pasta dist. Pedidos a arquivos estáticos são gratuitos e ilimitados.
+{
+  "name": "valentina-tong-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

@@ -33,3 +33,9 @@ node_modules/
 /EDITAL MARC FERREZ 2026/
 /2026_Site Estudio Tubu/
 /SITE VALENTINA/backups/planilhas/
+
+# prints das telas do Figma (não vão para o site)
+SITE VALENTINA/telas-figma/
+
+# Cloudflare (wrangler) — pasta temporária
+.wrangler/

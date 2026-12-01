@@ -27,7 +27,9 @@
   // tags da ficha para Estado/Município usam o nome de campo do Airtable
   // ("Estado"/"Município"); normaliza pros mesmos campos usados nos selects
   // acima, senão os dois viram filtros desencontrados.
-  function normField(f){ return f==="Estado" ? "estado" : f==="Município" ? "municipio" : f; }
+  function normField(f){ return f==="Projeto" ? "projeto" : f==="Estado" ? "estado" : f==="Município" ? "municipio" : f; }
+  // campos da ficha que também são filtros (os outros, ex. Publicação, ficam como texto)
+  function ehFiltro(f){ const n=normField(f); return CATEGORIES.some(c=>c.field===n); }
 
   let current = null; // nenhuma foto selecionada de início — ficha mostra o statement
   let active = {}; // filtros ativos por categoria: { [field]: value|null, ... } — combinam com E lógico
@@ -169,7 +171,7 @@
       const empty = Array.isArray(val) ? !val.length : (val==null || val==="");
       if(empty) return `<dt>${rotulo}</dt><dd class="dim">-</dd>`;
       const vals = Array.isArray(val) ? val : [val];
-      const tags = vals.map(v=>{ const av=active[normField(campo)]; const on=av!=null && String(av)===String(v);
+      const tags = vals.map(v=>{ if(!ehFiltro(campo)) return v; const av=active[normField(campo)]; const on=av!=null && String(av)===String(v);
         return `<a class="tag${on?" on":""}" data-field="${campo}" data-value="${String(v).replace(/"/g,"&quot;")}">${v}</a>`; }).join(", ");
       return `<dt>${rotulo}</dt><dd>${tags}</dd>`;
     }).join("");
@@ -190,7 +192,7 @@
       const empty = Array.isArray(val) ? !val.length : (val==null || val==="");
       if(empty) return `<dt>${rotulo}</dt><dd class="dim">-</dd>`;
       const vals = Array.isArray(val) ? val : [val];
-      const tags = vals.map(v=>{ const av=active[normField(campo)]; const on=av!=null && String(av)===String(v);
+      const tags = vals.map(v=>{ if(!ehFiltro(campo)) return v; const av=active[normField(campo)]; const on=av!=null && String(av)===String(v);
         return `<a class="tag${on?" on":""}" data-field="${campo}" data-value="${String(v).replace(/"/g,"&quot;")}">${v}</a>`; }).join(", ");
       return `<dt>${rotulo}</dt><dd>${tags}</dd>`;
     }).join("");

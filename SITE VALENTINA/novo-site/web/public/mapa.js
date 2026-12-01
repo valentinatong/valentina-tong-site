@@ -16,7 +16,7 @@
       sources:{ topo:{ type:"raster", tiles:[
         "https://a.tile.opentopomap.org/{z}/{x}/{y}.png",
         "https://b.tile.opentopomap.org/{z}/{x}/{y}.png",
-        "https://c.tile.opentopomap.org/{z}/{x}/{y}.png"], tileSize:256, attribution:"&copy; OpenTopoMap (CC-BY-SA)", maxzoom:17 } },
+        "https://c.tile.opentopomap.org/{z}/{x}/{y}.png"], tileSize:256, attribution:"&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a> contributors, SRTM | &copy; <a href=\"https://opentopomap.org\" target=\"_blank\" rel=\"noopener\">OpenTopoMap</a> (CC-BY-SA)", maxzoom:17 } },
       layers:[{ id:"topo", type:"raster", source:"topo" }] },
 
     satelite: { version:8,

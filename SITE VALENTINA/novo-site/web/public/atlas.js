@@ -67,11 +67,14 @@
     }
     return true;
   }
+  // projetos na mesma ordem do índice de projetos (os que não estão lá vão pro fim)
+  const ORDEM_PROJ = DADOS.ordemProjetos || [];
+  function ordemProj(n){ const i=ORDEM_PROJ.indexOf(n); return i<0 ? 999 : i; }
   function optionsFor(idx){
     const field = CATEGORIES[idx].field;
     return [...new Set(ITEMS.filter(it=>matchesUpTo(it, idx)).flatMap(it=>{
       const v=fieldVal(it,field); return Array.isArray(v)?v:(v?[v]:[]);
-    }))].sort((a,b)=> String(a).localeCompare(String(b), undefined, {numeric:true, sensitivity:"base"}));
+    }))].sort((a,b)=> field==="projeto" ? ordemProj(a)-ordemProj(b) : String(a).localeCompare(String(b), undefined, {numeric:true, sensitivity:"base"}));
   }
 
   const mapBtn = filtersEl.querySelector(".fbtns");

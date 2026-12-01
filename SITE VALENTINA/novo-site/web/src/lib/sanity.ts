@@ -84,8 +84,10 @@ export function simples(campo: any, lang: Lang): string {
 // Dados do Atlas no MESMO formato da antiga /api/arquivo-fotos ({campos, fotos}),
 // gerados no build — assim os filtros, a ficha e o mapa funcionam como antes.
 export async function atlasDados(lang: Lang) {
-  const [config, fotos] = await Promise.all([
+  const [config, ordemProjetos, fotos] = await Promise.all([
     client.fetch(`*[_id=="configAtlas"][0]`),
+    // mesma ordem do índice de projetos — usada no select PROJETO do filtro
+    client.fetch(`*[_type=="projeto"] | order(orderRank).nome`),
     client.fetch(`*[_type=="fotograma" && publicado != false && defined(foto.asset)] | order(orderRank) {
       codigo, foto, ano,
       "locais": locais[]->nome, "geologias": geologias[]->nome, "contextos": contextos[]->nome,
@@ -110,5 +112,5 @@ export async function atlasDados(lang: Lang) {
       estado: f.estado || '', municipio: f.municipio || '', lat: f.lat ?? null, lon: f.lon ?? null,
     }
   })
-  return {config: config || {}, campos, fotos: itens}
+  return {config: config || {}, campos, fotos: itens, ordemProjetos}
 }

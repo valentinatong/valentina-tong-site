@@ -92,7 +92,9 @@
     CATEGORIES.forEach((cat, idx)=>{
       const options = optionsFor(idx);
       if(active[cat.field] && !options.some(v=>String(v)===String(active[cat.field]))) active[cat.field] = null;
-      if(!active[cat.field] && options.length===1) active[cat.field] = String(options[0]);
+      // só preenche sozinho se TODAS as fotos do resultado têm esse valor — senão
+      // (ex.: só uma foto de Pedras Marcadas tem Local) o filtro escondia as outras
+      if(!active[cat.field] && options.length===1 && ITEMS.filter(it=>matchesUpTo(it, idx)).every(it=>{ const v=fieldVal(it,cat.field); return Array.isArray(v)?v.length:!!v; })) active[cat.field] = String(options[0]);
       const label = lang==="en" ? cat.labelEN : cat.labelPT;
       const sel = selects[cat.field];
       sel.innerHTML = `<option value="">${label}</option>` +

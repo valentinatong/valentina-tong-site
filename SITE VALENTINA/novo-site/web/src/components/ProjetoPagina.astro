@@ -2,7 +2,7 @@
 // Página de um projeto: título (empilhado) à esquerda, ano à direita, texto de abertura,
 // imagens em sequência com legenda (ou duas, nos dípticos), créditos e linha do tempo no rodapé.
 import {img, rico, temTexto, configProjetos, hex, FONTES_ABERTURA, type Lang} from '../lib/sanity'
-import {recorteCelular} from '../lib/recorte'
+import {recorteCelular, caixaFoto} from '../lib/recorte'
 interface Props { p: any; lista: any[]; lang: Lang }
 const {p, lista, lang} = Astro.props
 const pre = lang === 'en' ? '/en' : ''
@@ -43,6 +43,8 @@ const bgHex = String(p.corFundo || 'ebebeb').trim().replace(/^#/, '')
 async function montar(lista: any[], inicio: number) {
   const validas = (lista || []).filter((g: any) => g.asset)
   const recortes = await Promise.all(validas.map((g: any) => g.retangulo ? null : recorteCelular(g, bgHex)))
+  // fração da largura da prancha ocupada pela foto (sem a margem em volta): serve para padronizar o tamanho visível no computador
+  const caixas = await Promise.all(validas.map((g: any) => g.retangulo ? null : caixaFoto(g, bgHex)))
   return validas.map((g: any, i: number) => ({
     src: img(g).url(),
     srcCel: recortes[i] ? img(g).rect(...(recortes[i] as [number, number, number, number])).url() : '',
@@ -51,6 +53,7 @@ async function montar(lista: any[], inicio: number) {
     lazy: inicio + i > 1,
     ret: !!g.retangulo,
     n: inicio + i + 1,
+    fw: g.retangulo ? 0.97 : (() => { const m = String(g.asset._ref).match(/-(\d+)x/); const c = caixas[i]; return c && m ? Math.min(1, Math.max(0.3, c[2] / +m[1])) : 1 })(),
   }))
 }
 const paginas = await montar(p.paginas, 0)
@@ -86,7 +89,7 @@ const blocos: any[] = [...paginas, ...(temTexto(p.creditos) ? [{creditos: true}]
         <div class="spread-media">
           <picture>
             {g.srcCel && <source media="(max-width:760px)" srcset={g.srcCel} />}
-            <img src={g.src} class={g.ret ? 'com-ret' : undefined} loading={g.lazy ? 'lazy' : undefined} alt={`${p.nome} — ${lang === 'en' ? 'page' : 'página'} ${g.n}`} />
+            <img src={g.src} class={g.ret ? 'com-ret' : undefined} style={`--fw:${g.fw.toFixed(3)}`} loading={g.lazy ? 'lazy' : undefined} alt={`${p.nome} — ${lang === 'en' ? 'page' : 'página'} ${g.n}`} />
           </picture>
           {g.cap2
             ? <div class="cap-row"><div class="cap-half"><div class="cap-block" set:html={g.cap} /></div><div class="cap-half"><div class="cap-block" set:html={g.cap2} /></div></div>
@@ -177,9 +180,12 @@ const blocos: any[] = [...paginas, ...(temTexto(p.creditos) ? [{creditos: true}]
   /* Seridó: legendas maiores e créditos sem linha em branco entre os itens */
   .pj-serido-potiguar .spread .cap, .pj-serido-potiguar .spread .cap-row .cap-half .cap-block{ font-size:16px; }
   .pj-serido-potiguar .credits p{ margin:0; }
-  /* Seridó (teste): a 1ª prancha fica menor, ao lado do texto de abertura; as seguintes crescem quase até as margens (como no site antigo) */
+  /* pranchas maiores a partir da 2ª página (a 1ª fica ao lado do texto de abertura).
+     Padronizado pela foto visível, não pela prancha: a foto para a 245px das bordas, qualquer que seja a margem dentro da prancha
+     (--fw = fração da largura da prancha ocupada pela foto, medida no build); a prancha em si nunca passa de 120px das bordas. */
   @media (min-width:761px){
-    .pj-serido-potiguar #stage > .spread:not(:first-child) img{ max-width:calc(100vw - 2 * 120px); max-height:90vh; }
+    .pj-serido-potiguar #stage > .spread:not(:first-child) img,
+    .pj-pedra-paulista #stage > .spread:not(:first-child) img{ max-width:min(calc(100vw - 2 * 120px), calc((100vw - 2 * 245px) / var(--fw, 1))); max-height:90vh; }
   }
   .pj .mhead{ display:none; }
   @media (max-width:760px){

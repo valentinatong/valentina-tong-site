@@ -177,6 +177,10 @@ const blocos: any[] = [...paginas, ...(temTexto(p.creditos) ? [{creditos: true}]
   /* Seridó: legendas maiores e créditos sem linha em branco entre os itens */
   .pj-serido-potiguar .spread .cap, .pj-serido-potiguar .spread .cap-row .cap-half .cap-block{ font-size:16px; }
   .pj-serido-potiguar .credits p{ margin:0; }
+  /* Seridó (teste): a 1ª prancha fica menor, ao lado do texto de abertura; as seguintes crescem quase até as margens (como no site antigo) */
+  @media (min-width:761px){
+    .pj-serido-potiguar #stage > .spread:not(:first-child) img{ max-width:calc(100vw - 2 * 120px); max-height:90vh; }
+  }
   .pj .mhead{ display:none; }
   @media (max-width:760px){
     .pj .rail-left, .pj .rail-right{ position:static; width:auto; }

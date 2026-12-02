@@ -26,6 +26,16 @@ const geradoEm = new Date().toISOString()
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
 <link rel="preconnect" href="https://cdn.sanity.io" />
 <slot name="head" />
+<!-- FASE SÓ-SERIDÓ: no valentinatong.com só a página do Seridó está liberada (o resto redireciona para ela
+     por regra do Cloudflare), então o menu e as setas para outros projetos ficam escondidos ali; fica só PT/EN.
+     No endereço workers.dev o site inteiro continua com menu. Quando o site completo for ao ar, apagar este
+     script e as regras html.so-serido logo abaixo. -->
+<script is:inline>if (/(^|\.)valentinatong\.com$/.test(location.hostname)) document.documentElement.classList.add('so-serido');</script>
+<style is:global>
+  html.so-serido .pillars a:not(.lingua), html.so-serido .linha a:not(.lingua),
+  html.so-serido .portal, html.so-serido .dsetas{ display:none !important; }
+  html.so-serido .mseta{ visibility:hidden !important; }
+</style>
 <style is:global>
   :root{
     --bg:#ffffff; --ink:#201D19; --stone:#6f6a5c; --stone-dim:#a49d8f; --oxide:#9A4A2C; --card:#ffffff; --cell:transparent;

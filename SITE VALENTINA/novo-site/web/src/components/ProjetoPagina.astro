@@ -180,14 +180,14 @@ const blocos: any[] = [...paginas, ...(temTexto(p.creditos) ? [{creditos: true}]
   /* Seridó: legendas maiores e créditos sem linha em branco entre os itens */
   .pj-serido-potiguar .spread .cap, .pj-serido-potiguar .spread .cap-row .cap-half .cap-block{ font-size:16px; }
   .pj-serido-potiguar .credits p{ margin:0; }
-  /* pranchas maiores no computador, padronizadas pela foto visível, não pela prancha: a foto para a 245px das bordas,
+  /* pranchas maiores no computador, padronizadas pela foto visível, não pela prancha: a foto para a 300px das bordas (meio-termo; 245px ficou grande demais),
      qualquer que seja a margem dentro da prancha (--fw = fração da largura da prancha ocupada pela foto, medida no build);
-     a prancha em si nunca passa de 120px das bordas; altura até 90% da tela.
-     1ª página: margem maior (--m 300px) para a foto nunca passar por cima do texto de abertura (fotos quadradas cabem inteiras).
+     a prancha em si nunca passa de 120px das bordas; altura até 84% da tela.
+     1ª página: margem maior (--m 340px) para a foto nunca passar por cima do texto de abertura (fotos quadradas cabem inteiras).
      Seridó: a 1ª página fica no tamanho original (pedido da Valentina). */
   @media (min-width:761px){
-    .pj #stage > .spread img{ --m:245px; max-width:min(calc(100vw - 2 * 120px), calc((100vw - 2 * var(--m)) / var(--fw, 1))); max-height:90vh; }
-    .pj #stage > .spread:first-child img{ --m:300px; }
+    .pj #stage > .spread img{ --m:300px; max-width:min(calc(100vw - 2 * 120px), calc((100vw - 2 * var(--m)) / var(--fw, 1))); max-height:84vh; }
+    .pj #stage > .spread:first-child img{ --m:340px; }
     .pj-serido-potiguar #stage > .spread:first-child img{ max-width:calc(100vw - 2 * var(--band-left)); max-height:88vh; }
   }
   .pj .mhead{ display:none; }

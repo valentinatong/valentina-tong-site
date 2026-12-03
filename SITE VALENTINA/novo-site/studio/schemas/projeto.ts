@@ -13,7 +13,7 @@ const pagina = defineArrayMember({
     defineField({name: 'legenda2', title: 'Legenda 2 (metade direita do díptico)', type: 'textoRico'}),
     defineField({
       name: 'audio', title: 'Audiodescrição (opcional)', type: 'file', options: {accept: 'audio/*'},
-      description: 'Áudio que toca na setinha ▸ ao lado da legenda (ex.: Seridó, Prêmio Marc Ferrez).',
+      description: 'Áudio que toca na setinha ▶ ao lado da legenda (ex.: Seridó, Prêmio Marc Ferrez).',
     }),
     defineField({
       name: 'audio2', title: 'Audiodescrição 2 (metade direita do díptico)', type: 'file', options: {accept: 'audio/*'},

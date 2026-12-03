@@ -59,8 +59,8 @@ async function montar(lista: any[], inicio: number) {
   // fração da largura da prancha ocupada pela foto (sem a margem em volta): serve para padronizar o tamanho visível no computador
   const caixas = await Promise.all(validas.map((g: any) => g.retangulo ? null : caixaFoto(g, bgHex)))
   return validas.map((g: any, i: number) => ({
-    src: img(g).url(),
-    srcCel: recortes[i] ? img(g).rect(...(recortes[i] as [number, number, number, number])).url() : '',
+    src: img(g).quality(90).url(),
+    srcCel: recortes[i] ? img(g).rect(...(recortes[i] as [number, number, number, number])).quality(90).url() : '',
     cap: legenda(g.legenda),
     cap2: legenda(g.legenda2),
     aud: audioUrl(g.audio),

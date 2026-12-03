@@ -62,6 +62,7 @@ async function montar(lista: any[], inicio: number) {
   return validas.map((g: any, i: number) => ({
     src: img(g).quality(90).url(),
     // tamanhos para cada tela: celular e notebook comuns baixam menos; Retina grande pega o original (até 3200 px)
+    ar: (() => { const m = String(g.asset._ref).match(/-(\d+)x(\d+)-/); return m ? +m[1] / +m[2] : 16 / 9 })(),
     srcset: (() => { const W = largura(g); return [1200, 2000].filter(w => w < W).map(w => `${img(g).width(w).quality(90).url()} ${w}w`).concat(`${img(g).quality(90).url()} ${W}w`).join(', ') })(),
     srcCel: recortes[i] ? img(g).rect(...(recortes[i] as [number, number, number, number])).width(Math.min(1400, (recortes[i] as number[])[2])).quality(90).url() : '',
     cap: legenda(g.legenda),
@@ -111,7 +112,7 @@ const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(
         <div class="spread-media">
           <picture>
             {g.srcCel && <source media="(max-width:760px)" srcset={g.srcCel} />}
-            <img src={g.src} srcset={g.srcset} sizes="(max-width:760px) 100vw, calc(100vw - 584px)" class={g.ret ? 'com-ret' : undefined} style={`--fw:${g.fw.toFixed(3)}`} loading={g.lazy ? 'lazy' : undefined} alt={`${p.nome} — ${lang === 'en' ? 'page' : 'página'} ${g.n}`} />
+            <img src={g.src} srcset={g.srcset} sizes="(max-width:760px) 100vw, calc(100vw - 584px)" class={g.ret ? 'com-ret' : undefined} style={`--fw:${g.fw.toFixed(3)};--ar:${g.ar.toFixed(4)}`} loading={g.lazy ? 'lazy' : undefined} alt={`${p.nome} — ${lang === 'en' ? 'page' : 'página'} ${g.n}`} />
           </picture>
           {g.cap2
             ? <div class="cap-row"><div class="cap-half"><div class="cap-block"><Fragment set:html={g.cap} />{g.aud && <button type="button" class="aud" data-src={g.aud} aria-label={ouvir} title={ouvir} set:html={ICONE} />}</div></div><div class="cap-half"><div class="cap-block"><Fragment set:html={g.cap2} />{g.aud2 && <button type="button" class="aud" data-src={g.aud2} aria-label={ouvir} title={ouvir} set:html={ICONE} />}</div></div></div>
@@ -236,9 +237,10 @@ const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(
      1ª página: margem maior (--m 340px) para a foto nunca passar por cima do texto de abertura (fotos quadradas cabem inteiras).
      Seridó: a 1ª página fica no tamanho original (pedido da Valentina). */
   @media (min-width:761px){
-    .pj #stage > .spread img{ --m:300px; max-width:min(calc(100vw - 2 * 120px), calc((100vw - 2 * var(--m)) / var(--fw, 1))); max-height:84vh; }
+    /* largura explícita (--ar = proporção da prancha): com srcset/sizes o navegador não usa mais a largura do arquivo como tamanho natural */
+    .pj #stage > .spread img{ --m:300px; max-width:min(calc(100vw - 2 * 120px), calc((100vw - 2 * var(--m)) / var(--fw, 1))); max-height:84vh; width:min(calc(100vw - 2 * 120px), calc((100vw - 2 * var(--m)) / var(--fw, 1)), calc(84vh * var(--ar))); }
     .pj #stage > .spread:first-child img{ --m:340px; }
-    .pj-serido-potiguar #stage > .spread:first-child img{ max-width:calc(100vw - 2 * var(--band-left)); max-height:88vh; }
+    .pj-serido-potiguar #stage > .spread:first-child img{ max-width:calc(100vw - 2 * var(--band-left)); max-height:88vh; width:min(calc(100vw - 2 * var(--band-left)), calc(88vh * var(--ar))); }
   }
   .pj .mhead{ display:none; }
   @media (max-width:760px){

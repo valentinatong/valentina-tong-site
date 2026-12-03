@@ -39,6 +39,7 @@ const idx = lista.findIndex((x: any) => x.slug === p.slug.current)
 const anterior = lista[idx - 1] || null, proximo = lista[idx + 1] || null
 
 // audiodescrição (opcional, ex.: Seridó): arquivo de áudio no Sanity → endereço na CDN dele
+const largura = (g: any) => +(String(g?.asset?._ref || '').match(/-(\d+)x\d+-/)?.[1] || 2400)
 const audioUrl = (f: any) => {
   const m = String(f?.asset?._ref || '').match(/^file-([a-f0-9]+)-(\w+)$/)
   return m ? `https://cdn.sanity.io/files/b25l6bef/production/${m[1]}.${m[2]}` : ''
@@ -60,7 +61,9 @@ async function montar(lista: any[], inicio: number) {
   const caixas = await Promise.all(validas.map((g: any) => g.retangulo ? null : caixaFoto(g, bgHex)))
   return validas.map((g: any, i: number) => ({
     src: img(g).quality(90).url(),
-    srcCel: recortes[i] ? img(g).rect(...(recortes[i] as [number, number, number, number])).quality(90).url() : '',
+    // tamanhos para cada tela: celular e notebook comuns baixam menos; Retina grande pega o original (até 3200 px)
+    srcset: (() => { const W = largura(g); return [1200, 2000].filter(w => w < W).map(w => `${img(g).width(w).quality(90).url()} ${w}w`).concat(`${img(g).quality(90).url()} ${W}w`).join(', ') })(),
+    srcCel: recortes[i] ? img(g).rect(...(recortes[i] as [number, number, number, number])).width(Math.min(1400, (recortes[i] as number[])[2])).quality(90).url() : '',
     cap: legenda(g.legenda),
     cap2: legenda(g.legenda2),
     aud: audioUrl(g.audio),
@@ -108,7 +111,7 @@ const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(
         <div class="spread-media">
           <picture>
             {g.srcCel && <source media="(max-width:760px)" srcset={g.srcCel} />}
-            <img src={g.src} class={g.ret ? 'com-ret' : undefined} style={`--fw:${g.fw.toFixed(3)}`} loading={g.lazy ? 'lazy' : undefined} alt={`${p.nome} — ${lang === 'en' ? 'page' : 'página'} ${g.n}`} />
+            <img src={g.src} srcset={g.srcset} sizes="(max-width:760px) 100vw, calc(100vw - 584px)" class={g.ret ? 'com-ret' : undefined} style={`--fw:${g.fw.toFixed(3)}`} loading={g.lazy ? 'lazy' : undefined} alt={`${p.nome} — ${lang === 'en' ? 'page' : 'página'} ${g.n}`} />
           </picture>
           {g.cap2
             ? <div class="cap-row"><div class="cap-half"><div class="cap-block"><Fragment set:html={g.cap} />{g.aud && <button type="button" class="aud" data-src={g.aud} aria-label={ouvir} title={ouvir} set:html={ICONE} />}</div></div><div class="cap-half"><div class="cap-block"><Fragment set:html={g.cap2} />{g.aud2 && <button type="button" class="aud" data-src={g.aud2} aria-label={ouvir} title={ouvir} set:html={ICONE} />}</div></div></div>

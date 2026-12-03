@@ -145,23 +145,23 @@ const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(
     var topF = Math.max(0, 1 - y / (vh * 0.42)), botF = Math.max(0, 1 - (doc - (y + vh)) / (vh * 0.42));
     if (op) op.style.opacity = topF.toFixed(3);
     var nav = Math.max(topF, botF);
-    [footer, pillars].forEach(function (el) { if (!el) return; el.style.opacity = nav.toFixed(3); el.style.pointerEvents = nav < 0.05 ? 'none' : 'auto'; });
+    if (footer) { footer.style.opacity = nav.toFixed(3); footer.style.pointerEvents = nav < 0.05 ? 'none' : 'auto'; }
+    // menu some no meio da página, mas o PT/EN fica sempre visível
+    if (pillars) { pillars.dataset.nav = nav.toFixed(3); [].forEach.call(pillars.querySelectorAll('a:not(.lingua)'), function (a) { a.style.opacity = nav.toFixed(3); a.style.pointerEvents = nav < 0.05 ? 'none' : 'auto'; }); }
   }
   // celular: a faixa título/ano fica logo abaixo do menu e sobe até o topo quando o menu some
   var mh = document.getElementById('mhead'), pj = mh && mh.parentNode, pb = 0;
   function measure() {
     if (!mh) return;
-    var o = pillars ? pillars.style.opacity : ''; if (pillars) pillars.style.opacity = 1;
-    // fundo real do menu, incluindo o círculo PT/EN (que transborda da linha)
-    pb = 0; if (pillars) [pillars].concat([].slice.call(pillars.querySelectorAll('a'))).forEach(function (el) { var r = el.getBoundingClientRect(); if (r.height && r.bottom > pb) pb = r.bottom; });
-    if (pillars) pillars.style.opacity = o;
+    // fundo da linha do menu (sem o PT/EN, que no celular fica fixo no canto); sem links visíveis (fase só-Seridó) = 0
+    pb = 0; if (pillars) [].forEach.call(pillars.querySelectorAll('a:not(.lingua)'), function (el) { var r = el.getBoundingClientRect(); if (r.height && r.bottom > pb) pb = r.bottom; });
     pj.style.setProperty('--pb', pb + 'px'); pj.style.setProperty('--mh', mh.offsetHeight + 'px');
   }
   var _on = onScroll; onScroll = function () {
     _on(); if (!mh) return;
     var y = scrollY, vh = innerHeight, topF = Math.max(0, 1 - y / (vh * 0.42));
     // quando o menu (ou só o PT/EN) reaparece no fim da página, a faixa do título desce junto para não ficar por baixo dele
-    var vis = pillars ? parseFloat(pillars.style.opacity || '1') : 0; topF = Math.max(topF, isNaN(vis) ? 0 : Math.min(1, vis * 2));
+    var vis = pillars ? parseFloat(pillars.dataset.nav || '1') : 0; topF = Math.max(topF, isNaN(vis) ? 0 : Math.min(1, vis * 2));
     mh.style.top = (pb * topF).toFixed(1) + 'px';
   };
   measure(); addEventListener('resize', function () { measure(); onScroll(); });
@@ -272,6 +272,8 @@ const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(
     /* tela vertical: mais respiro entre foto e legenda; ficha técnica com a mesma margem dos textos */
     .pj .spread-media, .pj.ficha .spread-media{ gap:30px; }
     .pj .credits{ padding:0 34px; }
+    /* PT/EN fixo no canto superior direito, sempre visível */
+    body:has(.pj) .pillars a.lingua{ position:fixed; top:14px; right:14px; margin:0; background:var(--bg); z-index:42; }
     .pj .credits .marcas{ gap:18px 22px; } .pj .credits .marcas img{ height:30px; }
   }
 </style>

@@ -1,8 +1,8 @@
 // Recorte para celular das páginas com UMA foto só.
 // As páginas são pranchas 2400×1350 com a foto no meio e margem (transparente ou da cor de fundo) em volta.
 // No celular, a prancha inteira deixa a foto pequena; aqui achamos onde está a foto e devolvemos um
-// recorte (x, y, w, h) em que ela ocupa ~75% da largura. Dípticos (foto ocupando quase toda a largura)
-// voltam null e seguem com a prancha inteira. Roda só no build; se algo falhar, também volta null.
+// recorte (x, y, w, h) justo na foto (antes ela ocupava ~75% da largura; aumentada em 2026-12-03). Dípticos também são recortados (desde 2026-12-03);
+// só a foto que já ocupa a prancha inteira volta null. Roda só no build; se algo falhar, também volta null.
 import {img} from './sanity'
 
 const cache = new Map<string, [number, number, number, number] | null>()
@@ -48,8 +48,9 @@ export async function recorteCelular(g: any, bgHex: string): Promise<[number, nu
     const W = +m[1], H = +m[2]
     const cx0 = await caixaFoto(g, bgHex); if (!cx0) throw 0
     const [bx, by, bw, bh] = cx0
-    if (bw > W * 0.62) throw 0                       // díptico / foto larga: fica como está
-    const cw = Math.min(W, bw / 0.75), ch = Math.min(H, bh + H * 0.04)
+    if (bw > W * 0.985) throw 0                      // foto já ocupa a prancha inteira: nada a recortar
+    // recorte justo na foto (folga de 0,5% da prancha de cada lado); a margem até a borda da tela vem do CSS (16px)
+    const cw = Math.min(W, bw + W * 0.01), ch = Math.min(H, bh + H * 0.04)
     const cx = Math.max(0, Math.min(W - cw, bx + bw / 2 - cw / 2))
     const cy = Math.max(0, Math.min(H - ch, by + bh / 2 - ch / 2))
     r = [Math.round(cx), Math.round(cy), Math.round(cw), Math.round(ch)]

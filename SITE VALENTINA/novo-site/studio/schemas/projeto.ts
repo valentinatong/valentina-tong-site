@@ -12,6 +12,11 @@ const pagina = defineArrayMember({
     defineField({name: 'legenda', title: 'Legenda', type: 'textoRico'}),
     defineField({name: 'legenda2', title: 'Legenda 2 (metade direita do díptico)', type: 'textoRico'}),
     defineField({
+      name: 'descricao', title: 'Descrição da imagem (leitor de tela)', type: 'text', rows: 3,
+      description: 'Não aparece na tela: é o que o leitor de tela lê para pessoas cegas. Descreva o que se vê, sem repetir a legenda.',
+    }),
+    defineField({name: 'descricaoEn', title: 'Descrição da imagem — inglês (opcional)', type: 'text', rows: 3, description: 'Se vazio, a versão em inglês usa a descrição em português.'}),
+    defineField({
       name: 'audio', title: 'Audiodescrição (opcional)', type: 'file', options: {accept: 'audio/*'},
       description: 'Áudio que toca na setinha ▶ ao lado da legenda (ex.: Seridó, Prêmio Marc Ferrez).',
     }),

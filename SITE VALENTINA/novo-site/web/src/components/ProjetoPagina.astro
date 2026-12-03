@@ -43,6 +43,8 @@ const audioUrl = (f: any) => {
   const m = String(f?.asset?._ref || '').match(/^file-([a-f0-9]+)-(\w+)$/)
   return m ? `https://cdn.sanity.io/files/b25l6bef/production/${m[1]}.${m[2]}` : ''
 }
+// mesmo ícone do player do Cargo (triângulo; duas barras quando toca)
+const ICONE = '<svg class="play" viewBox="0 0 16 16" aria-hidden="true"><polygon points="4,2 4,14 15.3,8"/></svg><svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,2 3,14 7,14 7,2"/><polygon points="9,2 9,14 13,14 13,2"/></svg>'
 const ouvir = lang === 'en' ? 'Listen to audio description' : 'Ouvir audiodescrição'
 const bgHex = String(p.corFundo || 'ebebeb').trim().replace(/^#/, '')
 // celular: foto única (não díptico) ganha uma versão recortada, sem tanta margem em volta
@@ -93,7 +95,7 @@ const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(
 
   <main class="stage" id="stage">
     {blocos.map((g: any) => g.creditos ? (
-      <section class="credits"><h3>{lang === 'en' ? 'Credits' : 'Créditos'}{audioUrl(p.audioCreditos) && <button type="button" class="aud" data-src={audioUrl(p.audioCreditos)} aria-label={ouvir} title={ouvir}>▶</button>}</h3><Fragment set:html={rico(p.creditos, lang, {paragrafos: true})} />
+      <section class="credits"><h3>{lang === 'en' ? 'Credits' : 'Créditos'}{audioUrl(p.audioCreditos) && <button type="button" class="aud" data-src={audioUrl(p.audioCreditos)} aria-label={ouvir} title={ouvir} set:html={ICONE} />}</h3><Fragment set:html={rico(p.creditos, lang, {paragrafos: true})} />
         {marcas.length > 0 && <div class="marcas">{marcas.map((u: string) => <img src={u} alt="" loading="lazy" />)}</div>}
       </section>
     ) : (
@@ -104,8 +106,8 @@ const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(
             <img src={g.src} class={g.ret ? 'com-ret' : undefined} style={`--fw:${g.fw.toFixed(3)}`} loading={g.lazy ? 'lazy' : undefined} alt={`${p.nome} — ${lang === 'en' ? 'page' : 'página'} ${g.n}`} />
           </picture>
           {g.cap2
-            ? <div class="cap-row"><div class="cap-half"><div class="cap-block"><Fragment set:html={g.cap} />{g.aud && <button type="button" class="aud" data-src={g.aud} aria-label={ouvir} title={ouvir}>▶</button>}</div></div><div class="cap-half"><div class="cap-block"><Fragment set:html={g.cap2} />{g.aud2 && <button type="button" class="aud" data-src={g.aud2} aria-label={ouvir} title={ouvir}>▶</button>}</div></div></div>
-            : (g.cap || g.aud) && <div class={g.cap ? 'cap' : 'cap so-aud'}><Fragment set:html={g.cap} />{g.aud && <button type="button" class="aud" data-src={g.aud} aria-label={ouvir} title={ouvir}>▶</button>}</div>}
+            ? <div class="cap-row"><div class="cap-half"><div class="cap-block"><Fragment set:html={g.cap} />{g.aud && <button type="button" class="aud" data-src={g.aud} aria-label={ouvir} title={ouvir} set:html={ICONE} />}</div></div><div class="cap-half"><div class="cap-block"><Fragment set:html={g.cap2} />{g.aud2 && <button type="button" class="aud" data-src={g.aud2} aria-label={ouvir} title={ouvir} set:html={ICONE} />}</div></div></div>
+            : (g.cap || g.aud) && <div class={g.cap ? 'cap' : 'cap so-aud'}><Fragment set:html={g.cap} />{g.aud && <button type="button" class="aud" data-src={g.aud} aria-label={ouvir} title={ouvir} set:html={ICONE} />}</div>}
         </div>
       </section>
     ))}
@@ -154,11 +156,11 @@ const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(
   document.querySelectorAll('.pj button.aud').forEach(function (b) {
     b.addEventListener('click', function () {
       if (atual === b && som && !som.paused) { som.pause(); return; }
-      if (som) { som.pause(); if (atual) atual.textContent = '▶', atual.classList.remove('tocando'); }
+      if (som) { som.pause(); if (atual) atual.classList.remove('tocando'); }
       som = new Audio(b.dataset.src); atual = b;
-      som.addEventListener('ended', function () { b.textContent = '▶'; b.classList.remove('tocando'); });
-      som.addEventListener('pause', function () { b.textContent = '▶'; b.classList.remove('tocando'); });
-      som.addEventListener('play', function () { b.textContent = '❚❚'; b.classList.add('tocando'); });
+      som.addEventListener('ended', function () { b.classList.remove('tocando'); });
+      som.addEventListener('pause', function () { b.classList.remove('tocando'); });
+      som.addEventListener('play', function () { b.classList.add('tocando'); });
       som.play();
     });
   });
@@ -195,13 +197,17 @@ const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(
   .pj .credits{ max-width:60ch; margin:8vh auto 16vh; padding:0 8px; font-size:14px; line-height:1.6; color:var(--stone); }
   .pj .credits h3{ font-family:var(--mono-font); font-weight:400; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink); }
   .pj .credits strong{ font-weight:600; }
-  /* audiodescrição: setinha discreta no fim da legenda (ou sozinha, quando a página não tem legenda) */
-  .pj button.aud{ all:unset; cursor:pointer; display:inline-block; margin:-10px -8px -10px calc(.5em - 8px); padding:10px 8px; /* área de toque maior que a setinha */ font-family:var(--mono-font); font-size:.7em; line-height:1; color:var(--stone); vertical-align:baseline; }
-  .pj button.aud:hover, .pj button.aud.tocando{ opacity:1; color:var(--ink); }
+  /* audiodescrição: triângulo como no player do Cargo, numa linha própria, centralizado abaixo da legenda
+     (ou sozinho, quando a página não tem legenda); vira duas barras enquanto toca */
+  .pj button.aud{ all:unset; cursor:pointer; display:block; width:18px; height:18px; margin:1.1em auto 0; padding:8px; color:var(--ink); opacity:.8; }
+  .pj button.aud svg{ width:100%; height:100%; fill:currentColor; display:block; }
+  .pj button.aud .pause, .pj button.aud.tocando .play{ display:none; }
+  .pj button.aud.tocando .pause{ display:block; }
+  .pj button.aud:hover, .pj button.aud.tocando{ opacity:1; }
   .pj button.aud:focus-visible{ outline:1px solid currentColor; outline-offset:2px; }
-  .pj .spread .cap.so-aud{ margin:0 auto; text-align:center; }
-  .pj .spread .cap.so-aud button.aud{ margin-left:-8px; }
-  .pj .credits h3 button.aud{ font-size:9px; vertical-align:1px; }
+  .pj .spread .cap.so-aud{ margin:0 auto; }
+  .pj .spread .cap.so-aud button.aud{ margin-top:0; }
+  .pj .credits h3 button.aud{ display:inline-block; vertical-align:-2px; width:11px; height:11px; margin:0 0 0 .4em; padding:6px; }
   .pj .credits .marcas{ display:flex; flex-wrap:wrap; align-items:center; gap:22px 32px; margin-top:4vh; }
   .pj .credits .marcas img{ height:37px; width:auto; display:block; }
   /* legenda tipo ficha técnica: tudo em mono pequeno, texto corrido */

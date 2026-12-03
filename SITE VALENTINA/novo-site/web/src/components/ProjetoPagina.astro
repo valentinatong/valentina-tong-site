@@ -40,7 +40,9 @@ const anterior = lista[idx - 1] || null, proximo = lista[idx + 1] || null
 
 // audiodescrição (opcional, ex.: Seridó): arquivo de áudio no Sanity → endereço na CDN dele
 const largura = (g: any) => +(String(g?.asset?._ref || '').match(/-(\d+)x\d+-/)?.[1] || 2400)
+// audiodescrições são em português: na versão em inglês não aparecem os ▶ nem o aviso
 const audioUrl = (f: any) => {
+  if (lang === 'en') return ''
   const m = String(f?.asset?._ref || '').match(/^file-([a-f0-9]+)-(\w+)$/)
   return m ? `https://cdn.sanity.io/files/b25l6bef/production/${m[1]}.${m[2]}` : ''
 }
@@ -49,7 +51,7 @@ const ICONE = '<svg class="play" viewBox="0 0 16 16" aria-hidden="true"><polygon
 // texto de abertura; o parágrafo com ▶ (aviso de audiodescrição) fica menor e usa o mesmo triângulo do play
 const TRI = '<svg class="tri" viewBox="0 0 16 16" aria-hidden="true"><polygon points="4,2 4,14 15.3,8"/></svg>'
 const aberturaHtml = temTexto(p.abertura)
-  ? rico(p.abertura, lang, {paragrafos: true}).replace(/<p>([^<]*▶[^<]*)<\/p>/g, (_: string, t: string) => `<p class="aviso-aud">${t.replace('▶', TRI)}</p>`)
+  ? rico(p.abertura, lang, {paragrafos: true}).replace(/<p>([^<]*▶[^<]*)<\/p>/g, (_: string, t: string) => lang === 'en' ? '' : `<p class="aviso-aud">${t.replace('▶', TRI)}</p>`)
   : ''
 const ouvir = lang === 'en' ? 'Listen to audio description' : 'Ouvir audiodescrição'
 const bgHex = String(p.corFundo || 'ebebeb').trim().replace(/^#/, '')

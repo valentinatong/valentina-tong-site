@@ -45,6 +45,11 @@ const audioUrl = (f: any) => {
 }
 // mesmo ícone do player do Cargo (triângulo; duas barras quando toca)
 const ICONE = '<svg class="play" viewBox="0 0 16 16" aria-hidden="true"><polygon points="4,2 4,14 15.3,8"/></svg><svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,2 3,14 7,14 7,2"/><polygon points="9,2 9,14 13,14 13,2"/></svg>'
+// texto de abertura; o parágrafo com ▶ (aviso de audiodescrição) fica menor e usa o mesmo triângulo do play
+const TRI = '<svg class="tri" viewBox="0 0 16 16" aria-hidden="true"><polygon points="4,2 4,14 15.3,8"/></svg>'
+const aberturaHtml = temTexto(p.abertura)
+  ? rico(p.abertura, lang, {paragrafos: true}).replace(/<p>([^<]*▶[^<]*)<\/p>/g, (_: string, t: string) => `<p class="aviso-aud">${t.replace('▶', TRI)}</p>`)
+  : ''
 const ouvir = lang === 'en' ? 'Listen to audio description' : 'Ouvir audiodescrição'
 const bgHex = String(p.corFundo || 'ebebeb').trim().replace(/^#/, '')
 // celular: foto única (não díptico) ganha uma versão recortada, sem tanta margem em volta
@@ -76,7 +81,7 @@ const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(
 <div class={`pj pj-${p.slug.current}${ficha ? ' ficha' : ''}`} style={`--ret:${ret}; --tam-titulo:${tamTit}px; --tam-ano:${tamAno}px; --opening-size:${tamAbe}px; --opening-font:${fonteAbe}${corAbe ? `; --opening-color:${corAbe}` : ''}`}>
   <div class="rail-left">
     <div class="title" set:html={tituloHtml} />
-    {temTexto(p.abertura) && <div class="opening" id="opening" set:html={rico(p.abertura, lang, {paragrafos: true})} />}
+    {temTexto(p.abertura) && <div class="opening" id="opening" set:html={aberturaHtml} />}
   </div>
   <div class="rail-right">
     <nav class="dsetas" id="dsetas" aria-label={lang === 'en' ? 'Other projects' : 'Outros projetos'}>
@@ -208,6 +213,8 @@ const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(
   .pj .spread .cap.so-aud{ margin:0 auto; }
   .pj .spread .cap.so-aud button.aud{ margin-top:0; }
   .pj .credits h3 button.aud{ display:inline-block; vertical-align:-2px; width:11px; height:11px; margin:0 0 0 .4em; padding:6px; }
+  .pj .rail-left .opening p.aviso-aud{ font-size:.82em; margin-top:1.2em; }
+  .pj .opening svg.tri{ width:.75em; height:.75em; vertical-align:-.05em; fill:color-mix(in srgb, var(--ink) 72%, var(--bg)); }
   .pj .credits .marcas{ display:flex; flex-wrap:wrap; align-items:center; gap:22px 32px; margin-top:4vh; }
   .pj .credits .marcas img{ height:37px; width:auto; display:block; }
   /* legenda tipo ficha técnica: tudo em mono pequeno, texto corrido */

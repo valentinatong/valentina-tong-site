@@ -10,6 +10,6 @@ export async function getStaticPaths() {
 }
 const {p, lista} = Astro.props
 ---
-<Base titulo={p.nome} ativo="projetos" lang="pt" outraLingua={`/en/projetos/${p.slug.current}/`} cores={coresProjeto(p)}>
+<Base titulo={p.nome} ativo="projetos" lang="pt" outraLingua={`/en/projetos/${p.slug.current}/`} cores={coresProjeto(p)} favicon={p.slug.current === 'serido-potiguar' ? '/favicon-serido.ico' : undefined}>
   <ProjetoPagina p={p} lista={lista} lang="pt" />
 </Base>

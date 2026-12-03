@@ -3,8 +3,8 @@
 // sem 'cabecalho': menu flutuante no canto (páginas de Projetos), sem a faixa de título.
 // semMenu: a página desenha o próprio topo (Atlas e Mapa).
 import {menu as menuDe, atlasLink} from '../lib/menu'
-interface Props { titulo: string; cabecalho?: string; ativo: string; lang: 'pt' | 'en'; outraLingua: string; cores?: Record<string, string>; semMenu?: boolean; classe?: string }
-const {titulo, cabecalho, ativo, lang, outraLingua, cores = {}, semMenu = false, classe} = Astro.props
+interface Props { titulo: string; cabecalho?: string; ativo: string; lang: 'pt' | 'en'; outraLingua: string; cores?: Record<string, string>; semMenu?: boolean; classe?: string; favicon?: string }
+const {titulo, cabecalho, ativo, lang, outraLingua, cores = {}, semMenu = false, classe, favicon} = Astro.props
 const menu = menuDe(lang)
 const atlas = atlasLink(lang)
 const estilo = Object.entries(cores).map(([k, v]) => `${k}:${v}`).join(';')
@@ -18,8 +18,10 @@ const geradoEm = new Date().toISOString()
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="gerado-em" content={geradoEm} />
 <title>{titulo === "Valentina Tong" ? titulo : `${titulo} — Valentina Tong`}</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+{favicon
+  ? <link rel="icon" href={favicon} sizes="16x16 32x32" />
+  : <><link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" /></>}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

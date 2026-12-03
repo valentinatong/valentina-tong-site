@@ -82,7 +82,10 @@ const paginas = await montar(p.paginas, 0)
 const extras = await montar(p.extras, paginas.length)
 const blocos: any[] = [...paginas, ...(temTexto(p.creditos) ? [{creditos: true}] : []), ...extras]
 // logos no fim da página (ex.: Funarte, Geoparque), lado a lado, depois dos créditos
-const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(m).height(96).url())
+// logos: o 1º (logo do projeto) vai maior e centralizado acima da ficha técnica; os demais (apoios) centralizados abaixo
+const logos = (p.marcas || []).filter((m: any) => m.asset)
+const logoPrincipal = logos[0] ? img(logos[0]).height(300).url() : ''
+const marcas = logos.slice(1).map((m: any) => img(m).height(96).url())
 ---
 <div class={`pj pj-${p.slug.current}${ficha ? ' ficha' : ''}`} style={`--ret:${ret}; --tam-titulo:${tamTit}px; --tam-ano:${tamAno}px; --opening-size:${tamAbe}px; --opening-font:${fonteAbe}${corAbe ? `; --opening-color:${corAbe}` : ''}`}>
   <div class="rail-left">
@@ -106,7 +109,7 @@ const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(
 
   <main class="stage" id="stage">
     {blocos.map((g: any) => g.creditos ? (
-      <section class="credits"><h3>{lang === 'en' ? 'Credits' : 'Créditos'}{audioUrl(p.audioCreditos) && <button type="button" class="aud" data-src={audioUrl(p.audioCreditos)} aria-label={ouvir} title={ouvir} set:html={ICONE} />}</h3><Fragment set:html={rico(p.creditos, lang, {paragrafos: true})} />
+      <section class="credits">{logoPrincipal && <img class="logo-principal" src={logoPrincipal} alt="" loading="lazy" />}<h3>{lang === 'en' ? 'Credits' : 'Créditos'}{audioUrl(p.audioCreditos) && <button type="button" class="aud" data-src={audioUrl(p.audioCreditos)} aria-label={ouvir} title={ouvir} set:html={ICONE} />}</h3><Fragment set:html={rico(p.creditos, lang, {paragrafos: true})} />
         {marcas.length > 0 && <div class="marcas">{marcas.map((u: string) => <img src={u} alt="" loading="lazy" />)}</div>}
       </section>
     ) : (
@@ -225,7 +228,8 @@ const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(
   .pj .credits h3 button.aud{ display:inline-block; vertical-align:-2px; width:11px; height:11px; margin:0 0 0 .4em; padding:6px; }
   .pj .rail-left .opening p.aviso-aud{ font-size:.82em; margin-top:1.2em; }
   .pj .opening svg.tri{ width:.75em; height:.75em; vertical-align:-.05em; fill:color-mix(in srgb, var(--ink) 72%, var(--bg)); }
-  .pj .credits .marcas{ display:flex; flex-wrap:wrap; align-items:center; gap:22px 32px; margin-top:4vh; }
+  .pj .credits .marcas{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:22px 40px; margin-top:6vh; }
+  .pj .credits .logo-principal{ display:block; height:110px; width:auto; margin:0 auto 6vh; }
   .pj .credits .marcas img{ height:37px; width:auto; display:block; }
   /* legenda tipo ficha técnica: tudo em mono pequeno, texto corrido */
   .pj.ficha .spread .cap, .pj.ficha .spread .cap-row .cap-half .cap-block{ font-family:var(--mono-font); font-size:11px; line-height:1.7; letter-spacing:.02em; }
@@ -274,6 +278,6 @@ const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(
     .pj .credits{ padding:0 34px; }
     /* PT/EN fixo no canto superior direito, sempre visível */
     body:has(.pj) .pillars a.lingua{ position:fixed; top:14px; right:14px; margin:0; background:var(--bg); z-index:42; }
-    .pj .credits .marcas{ gap:18px 22px; } .pj .credits .marcas img{ height:30px; }
+    .pj .credits .marcas{ gap:18px 28px; } .pj .credits .marcas img{ height:32px; } .pj .credits .logo-principal{ height:96px; }
   }
 </style>

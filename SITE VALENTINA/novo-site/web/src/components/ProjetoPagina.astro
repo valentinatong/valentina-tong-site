@@ -152,12 +152,16 @@ const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(
   function measure() {
     if (!mh) return;
     var o = pillars ? pillars.style.opacity : ''; if (pillars) pillars.style.opacity = 1;
-    pb = pillars ? pillars.getBoundingClientRect().bottom : 0; if (pillars) pillars.style.opacity = o;
+    // fundo real do menu, incluindo o círculo PT/EN (que transborda da linha)
+    pb = 0; if (pillars) [pillars].concat([].slice.call(pillars.querySelectorAll('a'))).forEach(function (el) { var r = el.getBoundingClientRect(); if (r.height && r.bottom > pb) pb = r.bottom; });
+    if (pillars) pillars.style.opacity = o;
     pj.style.setProperty('--pb', pb + 'px'); pj.style.setProperty('--mh', mh.offsetHeight + 'px');
   }
   var _on = onScroll; onScroll = function () {
     _on(); if (!mh) return;
     var y = scrollY, vh = innerHeight, topF = Math.max(0, 1 - y / (vh * 0.42));
+    // quando o menu (ou só o PT/EN) reaparece no fim da página, a faixa do título desce junto para não ficar por baixo dele
+    var vis = pillars ? parseFloat(pillars.style.opacity || '1') : 0; topF = Math.max(topF, isNaN(vis) ? 0 : Math.min(1, vis * 2));
     mh.style.top = (pb * topF).toFixed(1) + 'px';
   };
   measure(); addEventListener('resize', function () { measure(); onScroll(); });
@@ -252,6 +256,7 @@ const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(
     .pj .rail-left{ padding-top:calc(var(--pb, 56px) + var(--mh, 60px) + 6px); }
     .pj .mhead{ display:flex; justify-content:center; align-items:flex-end; gap:16px; position:fixed; left:0; right:0; top:var(--pb, 56px); z-index:35;
       padding:30px 16px 14px; background:var(--bg); font-family:var(--title-font); font-weight:600; font-size:21px; line-height:1.1; color:var(--ink); }
+    .pj .mhead::before{ content:''; position:absolute; left:0; right:0; bottom:100%; height:240px; background:var(--bg); pointer-events:none; } /* quando a faixa desce para baixo do menu, cobre o que rola por trás */
     .pj .mhead::after{ content:''; position:absolute; left:0; right:0; top:100%; height:18px; background:linear-gradient(var(--bg), transparent); pointer-events:none; }
     .pj .mhead .mseta{ position:absolute; bottom:12px; font-family:var(--mono-font); font-weight:400; font-size:20px; line-height:1; color:var(--ink); padding:6px 4px; }
     .pj .mhead .mseta.ant{ left:12px; } .pj .mhead .mseta.prox{ right:12px; }

@@ -38,6 +38,12 @@ const legenda = (campo: any) => temTexto(campo) ? rico(campo, lang) : ''
 const idx = lista.findIndex((x: any) => x.slug === p.slug.current)
 const anterior = lista[idx - 1] || null, proximo = lista[idx + 1] || null
 
+// audiodescrição (opcional, ex.: Seridó): arquivo de áudio no Sanity → endereço na CDN dele
+const audioUrl = (f: any) => {
+  const m = String(f?.asset?._ref || '').match(/^file-([a-f0-9]+)-(\w+)$/)
+  return m ? `https://cdn.sanity.io/files/b25l6bef/production/${m[1]}.${m[2]}` : ''
+}
+const ouvir = lang === 'en' ? 'Listen to audio description' : 'Ouvir audiodescrição'
 const bgHex = String(p.corFundo || 'ebebeb').trim().replace(/^#/, '')
 // celular: foto única (não díptico) ganha uma versão recortada, sem tanta margem em volta
 async function montar(lista: any[], inicio: number) {
@@ -50,6 +56,8 @@ async function montar(lista: any[], inicio: number) {
     srcCel: recortes[i] ? img(g).rect(...(recortes[i] as [number, number, number, number])).url() : '',
     cap: legenda(g.legenda),
     cap2: legenda(g.legenda2),
+    aud: audioUrl(g.audio),
+    aud2: audioUrl(g.audio2),
     lazy: inicio + i > 1,
     ret: !!g.retangulo,
     n: inicio + i + 1,
@@ -60,6 +68,8 @@ const paginas = await montar(p.paginas, 0)
 // fotos de instalações e publicações, depois dos créditos
 const extras = await montar(p.extras, paginas.length)
 const blocos: any[] = [...paginas, ...(temTexto(p.creditos) ? [{creditos: true}] : []), ...extras]
+// logos no fim da página (ex.: Funarte, Geoparque), lado a lado, depois dos créditos
+const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(m).height(96).url())
 ---
 <div class={`pj pj-${p.slug.current}${ficha ? ' ficha' : ''}`} style={`--ret:${ret}; --tam-titulo:${tamTit}px; --tam-ano:${tamAno}px; --opening-size:${tamAbe}px; --opening-font:${fonteAbe}${corAbe ? `; --opening-color:${corAbe}` : ''}`}>
   <div class="rail-left">
@@ -83,7 +93,9 @@ const blocos: any[] = [...paginas, ...(temTexto(p.creditos) ? [{creditos: true}]
 
   <main class="stage" id="stage">
     {blocos.map((g: any) => g.creditos ? (
-      <section class="credits"><h3>{lang === 'en' ? 'Credits' : 'Créditos'}</h3><Fragment set:html={rico(p.creditos, lang, {paragrafos: true})} /></section>
+      <section class="credits"><h3>{lang === 'en' ? 'Credits' : 'Créditos'}{audioUrl(p.audioCreditos) && <button type="button" class="aud" data-src={audioUrl(p.audioCreditos)} aria-label={ouvir} title={ouvir}>▸</button>}</h3><Fragment set:html={rico(p.creditos, lang, {paragrafos: true})} />
+        {marcas.length > 0 && <div class="marcas">{marcas.map((u: string) => <img src={u} alt="" loading="lazy" />)}</div>}
+      </section>
     ) : (
       <section class={g.ret ? 'spread ret' : 'spread'}>
         <div class="spread-media">
@@ -92,8 +104,8 @@ const blocos: any[] = [...paginas, ...(temTexto(p.creditos) ? [{creditos: true}]
             <img src={g.src} class={g.ret ? 'com-ret' : undefined} style={`--fw:${g.fw.toFixed(3)}`} loading={g.lazy ? 'lazy' : undefined} alt={`${p.nome} — ${lang === 'en' ? 'page' : 'página'} ${g.n}`} />
           </picture>
           {g.cap2
-            ? <div class="cap-row"><div class="cap-half"><div class="cap-block" set:html={g.cap} /></div><div class="cap-half"><div class="cap-block" set:html={g.cap2} /></div></div>
-            : g.cap && <div class="cap" set:html={g.cap} />}
+            ? <div class="cap-row"><div class="cap-half"><div class="cap-block"><Fragment set:html={g.cap} />{g.aud && <button type="button" class="aud" data-src={g.aud} aria-label={ouvir} title={ouvir}>▸</button>}</div></div><div class="cap-half"><div class="cap-block"><Fragment set:html={g.cap2} />{g.aud2 && <button type="button" class="aud" data-src={g.aud2} aria-label={ouvir} title={ouvir}>▸</button>}</div></div></div>
+            : (g.cap || g.aud) && <div class={g.cap ? 'cap' : 'cap so-aud'}><Fragment set:html={g.cap} />{g.aud && <button type="button" class="aud" data-src={g.aud} aria-label={ouvir} title={ouvir}>▸</button>}</div>}
         </div>
       </section>
     ))}
@@ -137,6 +149,19 @@ const blocos: any[] = [...paginas, ...(temTexto(p.creditos) ? [{creditos: true}]
   };
   measure(); addEventListener('resize', function () { measure(); onScroll(); });
   addEventListener('scroll', onScroll, {passive: true}); onScroll();
+  // audiodescrição: setinha ▸ toca, ❚❚ pausa; um áudio por vez
+  var som = null, atual = null;
+  document.querySelectorAll('.pj button.aud').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (atual === b && som && !som.paused) { som.pause(); return; }
+      if (som) { som.pause(); if (atual) atual.textContent = '▸', atual.classList.remove('tocando'); }
+      som = new Audio(b.dataset.src); atual = b;
+      som.addEventListener('ended', function () { b.textContent = '▸'; b.classList.remove('tocando'); });
+      som.addEventListener('pause', function () { b.textContent = '▸'; b.classList.remove('tocando'); });
+      som.addEventListener('play', function () { b.textContent = '❚❚'; b.classList.add('tocando'); });
+      som.play();
+    });
+  });
 })();
 </script>
 
@@ -170,6 +195,15 @@ const blocos: any[] = [...paginas, ...(temTexto(p.creditos) ? [{creditos: true}]
   .pj .credits{ max-width:60ch; margin:8vh auto 16vh; padding:0 8px; font-size:14px; line-height:1.6; color:var(--stone); }
   .pj .credits h3{ font-family:var(--mono-font); font-weight:400; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink); }
   .pj .credits strong{ font-weight:600; }
+  /* audiodescrição: setinha discreta no fim da legenda (ou sozinha, quando a página não tem legenda) */
+  .pj button.aud{ all:unset; cursor:pointer; display:inline-block; margin-left:.5em; padding:0 .25em; font-family:var(--mono-font); font-size:11px; line-height:1; color:var(--stone-dim, var(--stone)); opacity:.75; vertical-align:baseline; }
+  .pj button.aud:hover, .pj button.aud.tocando{ opacity:1; color:var(--ink); }
+  .pj button.aud:focus-visible{ outline:1px solid currentColor; outline-offset:2px; }
+  .pj .spread .cap.so-aud{ margin:0 auto; text-align:center; }
+  .pj .spread .cap.so-aud button.aud{ margin-left:0; }
+  .pj .credits h3 button.aud{ font-size:11px; }
+  .pj .credits .marcas{ display:flex; flex-wrap:wrap; align-items:center; gap:22px 32px; margin-top:4vh; }
+  .pj .credits .marcas img{ height:37px; width:auto; display:block; }
   /* legenda tipo ficha técnica: tudo em mono pequeno, texto corrido */
   .pj.ficha .spread .cap, .pj.ficha .spread .cap-row .cap-half .cap-block{ font-family:var(--mono-font); font-size:11px; line-height:1.7; letter-spacing:.02em; }
   .pj.ficha .spread .cap{ max-width:72ch; }

@@ -12,6 +12,14 @@ const pagina = defineArrayMember({
     defineField({name: 'legenda', title: 'Legenda', type: 'textoRico'}),
     defineField({name: 'legenda2', title: 'Legenda 2 (metade direita do díptico)', type: 'textoRico'}),
     defineField({
+      name: 'audio', title: 'Audiodescrição (opcional)', type: 'file', options: {accept: 'audio/*'},
+      description: 'Áudio que toca na setinha ▸ ao lado da legenda (ex.: Seridó, Prêmio Marc Ferrez).',
+    }),
+    defineField({
+      name: 'audio2', title: 'Audiodescrição 2 (metade direita do díptico)', type: 'file', options: {accept: 'audio/*'},
+      description: 'Só se a Legenda 2 tiver um áudio próprio.',
+    }),
+    defineField({
       name: 'retangulo', title: 'Com retângulo atrás (publicações)', type: 'boolean', initialValue: false,
       description: 'Para publicações recortadas. Ligado: o livro aparece sobre uma "mesa" (a cor de fundo um pouco mais escura). Desligado: direto sobre o fundo.',
     }),
@@ -41,6 +49,15 @@ export const projeto = defineType({
     defineField({name: 'ano', title: 'Ano', type: 'string', description: 'Ex.: 2023–', group: 'info'}),
     defineField({name: 'abertura', title: 'Texto de abertura', type: 'textoRico', group: 'info'}),
     defineField({name: 'creditos', title: 'Créditos', type: 'textoRico', group: 'info'}),
+    defineField({
+      name: 'audioCreditos', title: 'Audiodescrição dos créditos (opcional)', type: 'file', group: 'info',
+      options: {accept: 'audio/*'},
+    }),
+    defineField({
+      name: 'marcas', title: 'Logos no fim da página (opcional)', group: 'info',
+      description: 'Ex.: Funarte, Geoparque. Aparecem lado a lado depois dos créditos, na ordem daqui.',
+      type: 'array', of: [defineArrayMember({type: 'image', title: 'Logo'})],
+    }),
     defineField({
       name: 'capa', title: 'Capa (índice de projetos)', type: 'image', options: {hotspot: true}, group: 'info',
       description: 'Opcional. Sem ela, o índice usa a primeira imagem.',

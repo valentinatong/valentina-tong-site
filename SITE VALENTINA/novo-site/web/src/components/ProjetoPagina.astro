@@ -246,7 +246,7 @@ const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(
   @media (max-width:760px){
     .pj .rail-left, .pj .rail-right{ position:static; width:auto; }
     .pj .rail-left .title, .pj .rail-right{ display:none; }
-    .pj .rail-left .opening{ position:static; transform:none; padding:0 16px; max-width:none; }
+    .pj .rail-left .opening{ position:static; transform:none; padding:0 24px; max-width:none; }
     .pj .rail-left{ padding-top:calc(var(--pb, 56px) + var(--mh, 60px) + 6px); }
     .pj .mhead{ display:flex; justify-content:center; align-items:flex-end; gap:16px; position:fixed; left:0; right:0; top:var(--pb, 56px); z-index:35;
       padding:30px 16px 14px; background:var(--bg); font-family:var(--title-font); font-weight:600; font-size:21px; line-height:1.1; color:var(--ink); }
@@ -259,8 +259,8 @@ const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(
     .pj .spread.ret + .spread.ret{ padding-top:2vh; } .pj .spread.ret:has(+ .spread.ret){ padding-bottom:2vh; }
     .pj .spread img{ max-width:calc(100vw - 32px); }
     /* legendas com margem de 16px dos lados; ficha técnica centralizada */
-    .pj .spread .cap, .pj.ficha .spread .cap{ max-width:calc(100vw - 32px); }
+    .pj .spread .cap, .pj.ficha .spread .cap{ max-width:calc(100vw - 48px); /* texto um pouco mais estreito que as fotos (24px x 16px) */ }
     .pj.ficha .spread .cap, .pj.ficha .spread .cap-row .cap-half .cap-block{ text-align:center; }
-    .pj .spread .cap-row{ padding:0 16px; box-sizing:border-box; max-width:100vw; }
+    .pj .spread .cap-row{ padding:0 24px; box-sizing:border-box; max-width:100vw; }
   }
 </style>

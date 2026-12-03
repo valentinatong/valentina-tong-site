@@ -196,11 +196,11 @@ const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(
   .pj .credits h3{ font-family:var(--mono-font); font-weight:400; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink); }
   .pj .credits strong{ font-weight:600; }
   /* audiodescrição: setinha discreta no fim da legenda (ou sozinha, quando a página não tem legenda) */
-  .pj button.aud{ all:unset; cursor:pointer; display:inline-block; margin-left:.5em; padding:0 .25em; font-family:var(--mono-font); font-size:11px; line-height:1; color:var(--stone-dim, var(--stone)); opacity:.75; vertical-align:baseline; }
+  .pj button.aud{ all:unset; cursor:pointer; display:inline-block; margin:-10px -8px -10px calc(.5em - 8px); padding:10px 8px; /* área de toque maior que a setinha */ font-family:var(--mono-font); font-size:11px; line-height:1; color:var(--stone-dim, var(--stone)); opacity:.75; vertical-align:baseline; }
   .pj button.aud:hover, .pj button.aud.tocando{ opacity:1; color:var(--ink); }
   .pj button.aud:focus-visible{ outline:1px solid currentColor; outline-offset:2px; }
   .pj .spread .cap.so-aud{ margin:0 auto; text-align:center; }
-  .pj .spread .cap.so-aud button.aud{ margin-left:0; }
+  .pj .spread .cap.so-aud button.aud{ margin-left:-8px; }
   .pj .credits h3 button.aud{ font-size:11px; }
   .pj .credits .marcas{ display:flex; flex-wrap:wrap; align-items:center; gap:22px 32px; margin-top:4vh; }
   .pj .credits .marcas img{ height:37px; width:auto; display:block; }

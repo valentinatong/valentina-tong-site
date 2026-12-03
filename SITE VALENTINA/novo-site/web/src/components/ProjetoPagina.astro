@@ -199,11 +199,11 @@ const marcas = (p.marcas || []).filter((m: any) => m.asset).map((m: any) => img(
   .pj .credits strong{ font-weight:600; }
   /* audiodescrição: triângulo como no player do Cargo, numa linha própria, centralizado abaixo da legenda
      (ou sozinho, quando a página não tem legenda); vira duas barras enquanto toca */
-  .pj button.aud{ all:unset; cursor:pointer; display:block; width:18px; height:18px; margin:1.1em auto 0; padding:8px; color:var(--ink); opacity:.8; }
+  .pj button.aud{ all:unset; cursor:pointer; display:block; width:14px; height:14px; margin:1.1em auto 0; padding:10px; color:color-mix(in srgb, var(--ink) 72%, var(--bg)); }
   .pj button.aud svg{ width:100%; height:100%; fill:currentColor; display:block; }
   .pj button.aud .pause, .pj button.aud.tocando .play{ display:none; }
   .pj button.aud.tocando .pause{ display:block; }
-  .pj button.aud:hover, .pj button.aud.tocando{ opacity:1; }
+  .pj button.aud:hover, .pj button.aud.tocando{ color:var(--ink); }
   .pj button.aud:focus-visible{ outline:1px solid currentColor; outline-offset:2px; }
   .pj .spread .cap.so-aud{ margin:0 auto; }
   .pj .spread .cap.so-aud button.aud{ margin-top:0; }

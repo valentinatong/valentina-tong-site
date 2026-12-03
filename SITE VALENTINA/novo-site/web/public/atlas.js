@@ -83,6 +83,7 @@
   const selects = {};
   CATEGORIES.forEach(cat=>{
     const sel = document.createElement("select"); sel.className="filtsel"; sel.dataset.field=cat.field;
+    const nome = lang==="en" ? cat.labelEN : cat.labelPT; sel.setAttribute("aria-label", (lang==="en" ? "Filter by " : "Filtrar por ") + nome.charAt(0) + nome.slice(1).toLowerCase());
     sel.onchange = ()=> setFilter(cat.field, sel.value || null);
     filtersEl.insertBefore(sel, mapBtn);
     selects[cat.field] = sel;

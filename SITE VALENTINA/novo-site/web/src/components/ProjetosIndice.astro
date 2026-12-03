@@ -16,6 +16,7 @@ const lista = (await projetos()).map((p: any) => {
 })
 ---
 <main>
+  <h1 class="sr-only">{lang === 'en' ? 'Projects' : 'Projetos'}</h1>
   <ul class="index" id="index" aria-label={lang === 'en' ? 'Projects' : 'Projetos'}>
     {lista.map((p: any) => (
       <li><a href={`${pre}/projetos/${p.slug}/`} data-bg={p.bg} data-ink={p.ink} data-capa={p.capaUrl}>

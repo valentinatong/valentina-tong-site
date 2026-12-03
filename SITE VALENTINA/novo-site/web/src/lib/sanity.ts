@@ -69,8 +69,20 @@ export function coresProjeto(p: any): Record<string, string> {
   return {
     '--bg': bg,
     '--ink': escuro ? '#f4f1ea' : '#201D19',
-    '--stone': escuro ? 'rgba(244,241,234,.7)' : '#86806F',
+    '--stone': legivel(escuro ? '#f4f1ea' : '#86806f', escuro ? '#f4f1ea' : '#201d19', bg, escuro ? 0.7 : 1),
   }
+}
+
+// acessibilidade: tom das legendas com contraste mínimo de 4,6:1 sobre o fundo do projeto (WCAG AA pede 4,5).
+// Parte do tom de sempre (cinza #86806F, ou o claro a 70% nos fundos escuros) e vai em direção à cor do texto só o necessário.
+function rgb(h: string) { const n = parseInt(h.replace('#', ''), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255] }
+function lum(c: number[]) { const f = (v: number) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4) }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]) }
+function contraste(a: number[], b: number[]) { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) }
+function legivel(base: string, tinta: string, bg: string, alfa: number) {
+  const B = rgb(bg), T = rgb(tinta), mix = (c: number[], d: number[], t: number) => c.map((v, i) => Math.round(v + (d[i] - v) * t))
+  let cor = mix(B, rgb(base), alfa)                       // o tom de sempre, já composto sobre o fundo
+  for (let t = 0; t <= 1 && contraste(cor, B) < 4.6; t += 0.05) cor = mix(mix(B, rgb(base), alfa), T, t)
+  return '#' + cor.map(v => v.toString(16).padStart(2, '0')).join('')
 }
 // fonte e cor do texto de abertura: iguais para todos os projetos ("Configurações dos Projetos")
 export const FONTES_ABERTURA: Record<string, string> = {Newsreader: 'var(--body-font)', Fraunces: 'var(--title-font)', 'Space Mono': 'var(--mono-font)'}

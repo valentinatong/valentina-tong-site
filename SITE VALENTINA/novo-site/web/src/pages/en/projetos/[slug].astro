@@ -4,7 +4,7 @@ import Base from '../../../layouts/Base.astro'
 import ProjetoPagina from '../../../components/ProjetoPagina.astro'
 import {client, projetos, coresProjeto} from '../../../lib/sanity'
 export async function getStaticPaths() {
-  const todos = await client.fetch(`*[_type=="projeto" && defined(slug.current)] | order(orderRank)`)
+  const todos = await client.fetch(`*[_type=="projeto" && defined(slug.current)] | order(orderRank){..., "marcas": marcas[]{..., "arquivo": asset->originalFilename}}`)
   const lista = await projetos()
   return todos.map((p: any) => ({params: {slug: p.slug.current}, props: {p, lista}}))
 }

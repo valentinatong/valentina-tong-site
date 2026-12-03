@@ -98,7 +98,7 @@
       : imgs[Math.max(0, Math.min(imgs.length - 1, i + (e.key === "ArrowRight" ? 1 : -1)))];
     e.preventDefault();
     keyNav = true;
-    next.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    next.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest", inline: "center" });
     if (canHover.matches) show(next); else current = next;
   });
   // celular: tocar numa foto abre a galeria em tela cheia (foto + legenda; arrastar para o lado passa)
@@ -157,5 +157,46 @@
     if (m.dataset.video) play(m);
     else if (!canHover.matches) abreGaleria(m);
   });
+  // teclado (Tab): título abre/fecha o item; cada foto/vídeo da fileira é um botão
+  const txt = h => { const d = document.createElement("div"); d.innerHTML = h || ""; return d.textContent.trim(); };
+  list.querySelectorAll(".cz-item").forEach(a => {
+    const t = a.querySelector(".cz-title");
+    if (!t) return;
+    t.tabIndex = 0; t.setAttribute("role", "button");
+    t.setAttribute("aria-expanded", a.classList.contains("open") ? "true" : "false");
+    a.querySelectorAll(".cz-strip > *").forEach(m => {
+      m.tabIndex = 0; m.setAttribute("role", "button");
+      const cap = txt(m.dataset.cap) || t.textContent.trim();
+      m.setAttribute("aria-label", (m.dataset.video ? (lang === "en" ? "Play video: " : "Tocar vídeo: ") : (lang === "en" ? "Enlarge: " : "Ampliar: ")) + cap);
+      const im = m.tagName === "IMG" ? null : m.querySelector("img");
+      if (im) im.alt = "";
+    });
+  });
+  // item fechado: o conteúdo dobrado sai da ordem do Tab (inert)
+  const marcaAbertos = () => list.querySelectorAll(".cz-item").forEach(a => {
+    const aberto = a.classList.contains("open"), t = a.querySelector(".cz-title");
+    if (t) t.setAttribute("aria-expanded", aberto ? "true" : "false");
+    a.querySelectorAll(".cz-fold").forEach(f => { f.inert = !aberto; });
+  });
+  marcaAbertos();
+  list.addEventListener("click", () => setTimeout(marcaAbertos, 0));
+  list.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const t = e.target;
+    if (t.classList && t.classList.contains("cz-title")) { e.preventDefault(); e.stopPropagation(); t.click(); return; }
+    const m = stripItem(t);
+    if (!m || m !== t) return;
+    e.preventDefault(); e.stopPropagation();
+    if (m.dataset.video) play(m);
+    else if (canHover.matches) { keyNav = true; show(m); }
+    else abreGaleria(m);
+  });
+  // foco pelo teclado numa foto mostra a versão ampliada (como o mouse)
+  list.addEventListener("focusin", e => {
+    const m = stripItem(e.target);
+    if (m && m === e.target && canHover.matches && m.matches(":focus-visible")) { keyNav = true; show(m); }
+  });
+  list.addEventListener("focusout", e => { if (stripItem(e.target) && !stripItem(e.relatedTarget)) hide(); });
+
   addEventListener("scroll", () => { if (keyNav) place(); else hide(); }, { passive: true, capture: true });
 })();

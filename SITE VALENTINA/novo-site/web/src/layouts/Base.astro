@@ -86,6 +86,10 @@ const geradoEm = new Date().toISOString()
   .hc-bl{ bottom:30px; left:40px; }
   .hc-br{ bottom:30px; right:calc(var(--spine, 0px) + 32px); }
   .cantos-pg{ padding-top:70px; padding-bottom:70px; }
+  /* quem pede "reduzir movimento" no sistema: sem animações, transições nem rolagem suave */
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; transition-delay:0s !important; scroll-behavior:auto !important; }
+  }
   .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   /* faixas no topo e no pé para o conteúdo passar por baixo dos cantos */
   .cantos-pg::before, .cantos-pg::after{ content:''; position:fixed; left:0; right:var(--spine, 0px); z-index:44; pointer-events:none; }

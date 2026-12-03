@@ -96,6 +96,7 @@ const lista = itens.map((c: any) => {
   .cz-row{ display:grid; grid-template-columns:48% 1fr 144px; gap:32px; align-items:start; padding:14px 0 16px; }
   .cz-title{ font:500 18px/24px var(--title-font); cursor:pointer; transition:color .2s; }
   .cz-item.open .cz-title{ color:var(--oxide); }
+  .cz-title:focus-visible, .cz-strip > :focus-visible{ outline:2px solid var(--oxide); outline-offset:3px; }
   .cz-item:not(.open) .cz-row{ cursor:pointer; }
   .cz-item:not(.open) .cz-row:hover .cz-title, .cz-title:hover{ color:rgba(154,74,44,.8); }
   .cz-tr{ font:15px/24px var(--body-font); color:var(--stone); margin:0 0 4px; }

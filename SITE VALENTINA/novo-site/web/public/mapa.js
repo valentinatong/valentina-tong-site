@@ -213,7 +213,7 @@ const ESRI_CHAVE = "AAPTaeujZnmiZEbJvPq81cMCvXQ..Gq5mmW6HBm0KlOQT-uvhBWponaLKlrd
       const prev = box.querySelector(".mprev"), hi = new Image();
       hi.onload = () => { if (prev.alt === f.code) prev.src = f.web; };
       hi.src = f.web;
-      box.scrollIntoView({ behavior: "smooth", block: "start" });
+      box.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     }
 
     const qs = new URL(location.href).searchParams;

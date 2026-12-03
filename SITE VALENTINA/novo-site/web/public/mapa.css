@@ -1,6 +1,6 @@
 
   body.mapa{
-    --bg:#f4f2ec; --ink:#201D19; --stone:#86806F; --stone-dim:#a8a294; --oxide:#9A4A2C;
+    --bg:#f4f2ec; --ink:#201D19; --stone:#6d675a; --stone-dim:#a8a294; --oxide:#9A4A2C;
     --land:#eae7df; --border:#c9c3b4; --line:rgba(32,29,25,.14);
     --title-font:"Fraunces", Georgia, serif; --body-font:"Newsreader", Georgia, serif; --mono-font:"Space Mono", ui-monospace, monospace;
   }
@@ -15,7 +15,7 @@
   .brand{ display:flex; align-items:center; gap:14px; }
   .seal{ width:50px; height:50px; border-radius:50%; border:1px solid var(--stone-dim); flex:0 0 auto; display:flex; align-items:center; justify-content:center;
     font-family:var(--mono-font); font-size:5px; letter-spacing:.1em; line-height:1.6; color:var(--stone); text-align:center; }
-  .brand .kick{ font-family:var(--mono-font); font-size:10px; letter-spacing:.2em; color:var(--stone-dim); text-transform:uppercase; }
+  .brand .kick{ font-family:var(--mono-font); font-size:10px; letter-spacing:.2em; color:var(--stone); text-transform:uppercase; }
   .brand .h{ font-family:var(--title-font); font-weight:600; font-size:18px; }
   body.mapa nav.main{ display:flex; gap:24px; font-family:var(--mono-font); font-size:11px; letter-spacing:.14em; }
   body.mapa nav.main a{ color:var(--stone); } body.mapa nav.main a:hover{ color:var(--ink); } body.mapa nav.main a.on{ color:var(--ink); border-bottom:1px solid var(--oxide); padding-bottom:3px; }
@@ -25,7 +25,7 @@
   .panel h1{ font-family:var(--mono-font); font-weight:400; font-size:15px; letter-spacing:.28em; margin:0 0 16px; }
   .rule{ height:1px; background:var(--line); margin:18px 0; }
   .panel p.desc{ font-size:14px; line-height:1.6; color:var(--ink); margin:0; white-space:pre-line; }
-  .legtitle{ font-family:var(--mono-font); font-size:10px; letter-spacing:.2em; color:var(--stone-dim); text-transform:uppercase; margin-bottom:12px; }
+  .legtitle{ font-family:var(--mono-font); font-size:10px; letter-spacing:.2em; color:var(--stone); text-transform:uppercase; margin-bottom:12px; }
   .leg{ display:flex; flex-direction:column; gap:9px; }
   .leg .r{ display:grid; grid-template-columns:1fr auto; align-items:center; gap:10px; cursor:pointer; }
   .leg .r .nm{ font-family:var(--body-font); font-size:14.5px; } .leg .r .ct{ font-family:var(--mono-font); font-size:12px; color:var(--stone); }
@@ -46,7 +46,7 @@
   .mficha dl{ margin:0; display:grid; grid-template-columns:110px 1fr; row-gap:9px; column-gap:10px; }
   .mficha dt{ font-family:var(--mono-font); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--stone); align-self:center; }
   .mficha dd{ margin:0; font-family:var(--body-font); font-size:14.5px; color:var(--ink); }
-  .mficha dd.dim{ color:var(--stone-dim); }
+  .mficha dd.dim{ color:var(--stone); font-style:italic; }
   .mficha .mreq{ display:block; text-align:center; margin-top:18px; font-family:var(--mono-font); font-size:11px; letter-spacing:.14em;
     background:var(--oxide); color:#fff; padding:12px; }
   .mficha .mreq:hover{ filter:brightness(1.08); }

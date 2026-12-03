@@ -84,12 +84,16 @@ const blocos: any[] = [...paginas, ...(temTexto(p.creditos) ? [{creditos: true}]
 // logos no fim da página (ex.: Funarte, Geoparque), lado a lado, depois dos créditos
 // logos: o 1º (logo do projeto) vai maior e centralizado acima da ficha técnica; os demais (apoios) centralizados abaixo
 const logos = (p.marcas || []).filter((m: any) => m.asset)
-const logoPrincipal = logos[0] ? img(logos[0]).height(300).url() : ''
-const marcas = logos.slice(1).map((m: any) => img(m).height(96).url())
+// texto alternativo dos logos (leitores de tela): campo alt, se houver; senão, pelo nome do arquivo enviado
+const NOMES_LOGO: [RegExp, string][] = [[/viagem-geol/i, 'Viagem Geológica'], [/funarte/i, 'Funarte'], [/geoparque|^3-logo-colorida/i, 'Geoparque Seridó']]
+const altLogo = (m: any) => m.alt || (NOMES_LOGO.find(([r]) => r.test(m.arquivo || '')) || [, ''])[1]
+const logoPrincipal = logos[0] ? { src: img(logos[0]).height(300).url(), alt: altLogo(logos[0]) } : null
+const marcas = logos.slice(1).map((m: any) => ({ src: img(m).height(96).url(), alt: altLogo(m) }))
 ---
 <div class={`pj pj-${p.slug.current}${ficha ? ' ficha' : ''}`} style={`--ret:${ret}; --tam-titulo:${tamTit}px; --tam-ano:${tamAno}px; --opening-size:${tamAbe}px; --opening-font:${fonteAbe}${corAbe ? `; --opening-color:${corAbe}` : ''}`}>
+  <h1 class="sr-only">{p.nome}</h1>
   <div class="rail-left">
-    <div class="title" set:html={tituloHtml} />
+    <div class="title" aria-hidden="true" set:html={tituloHtml} />
     {temTexto(p.abertura) && <div class="opening" id="opening" set:html={aberturaHtml} />}
   </div>
   <div class="rail-right">
@@ -109,8 +113,8 @@ const marcas = logos.slice(1).map((m: any) => img(m).height(96).url())
 
   <main class="stage" id="stage">
     {blocos.map((g: any) => g.creditos ? (
-      <section class="credits">{logoPrincipal && <img class="logo-principal" src={logoPrincipal} alt="" loading="lazy" />}<h3>{lang === 'en' ? 'Credits' : 'Créditos'}{audioUrl(p.audioCreditos) && <button type="button" class="aud" data-src={audioUrl(p.audioCreditos)} aria-label={ouvir} title={ouvir} set:html={ICONE} />}</h3><Fragment set:html={rico(p.creditos, lang, {paragrafos: true})} />
-        {marcas.length > 0 && <div class="marcas">{marcas.map((u: string) => <img src={u} alt="" loading="lazy" />)}</div>}
+      <section class="credits">{logoPrincipal && <img class="logo-principal" src={logoPrincipal.src} alt={logoPrincipal.alt} loading="lazy" />}<h3>{lang === 'en' ? 'Credits' : 'Créditos'}{audioUrl(p.audioCreditos) && <button type="button" class="aud" data-src={audioUrl(p.audioCreditos)} aria-label={ouvir} title={ouvir} set:html={ICONE} />}</h3><Fragment set:html={rico(p.creditos, lang, {paragrafos: true})} />
+        {marcas.length > 0 && <div class="marcas">{marcas.map((u: any) => <img src={u.src} alt={u.alt} loading="lazy" />)}</div>}
       </section>
     ) : (
       <section class={g.ret ? 'spread ret' : 'spread'}>
